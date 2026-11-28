@@ -705,6 +705,22 @@ class ProductController extends Controller
         return view('product.singleamir',['product'=>$product, 'user'=>$user,'flag'=>$flag,'attributes'=>$attributes,'currentProductCart'=>$currentProductCart]);
     }
     public function searchProduct(Request $request){
+        $user=Auth::user();
+        if($user){
+            $user->load(['carts'=>function($query){$query->where('order_id',null)->get();}]);
+            if(count($user->carts)>0){
+                foreach ($user->carts as $cart) {
+                    foreach ($cart->product->medias as $media) {
+                        if($media->is_main==1){
+                            $cart->product->path=$media->path;
+                        }
+                    }
+                    
+                }
+            }
+        }
+
+
         $products=product::where('title','like','%'.$request['title'].'%')->with('medias')->get();
         $bishtarin=0;
         $kamtarin=0;
@@ -735,7 +751,7 @@ class ProductController extends Controller
         $categories=category::all();
         $brands=brand::all();
             // dd($products);
-        return view('search',['products'=>$products,'searchTitle'=>$request->title,'categories'=>$categories,'brands'=>$brands,'bishtarin'=>$bishtarin,'kamtarin'=>$kamtarin]);
+        return view('search',['products'=>$products,'searchTitle'=>$request->title,'categories'=>$categories,'brands'=>$brands,'bishtarin'=>$bishtarin,'kamtarin'=>$kamtarin,'user'=>$user]);
     }
     // public function getFilteredProducts(Request $request){
 
