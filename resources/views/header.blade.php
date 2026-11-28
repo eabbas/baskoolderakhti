@@ -116,39 +116,49 @@
             </div>
             <svg  onclick = "bar_menu()" class = "size-6 fill-white lg:hidden"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M0 88C0 74.7 10.7 64 24 64H424c13.3 0 24 10.7 24 24s-10.7 24-24 24H24C10.7 112 0 101.3 0 88zM0 248c0-13.3 10.7-24 24-24H424c13.3 0 24 10.7 24 24s-10.7 24-24 24H24c-13.3 0-24-10.7-24-24zM448 408c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24s10.7-24 24-24H424c13.3 0 24 10.7 24 24z"/></svg>
 
-            <div class="w-6/12 flex items-center  gap-5 justify-between max-xl:w-[30%] max-xl:gap-8   max-lg:w-[70%] max-lg:justify-end ">
-                @if(Auth::check())
-                     <svg class='section-icon size-8 fill-[#9CA3AF] cursor-pointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="#059669">
-                        <path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z"/>
-                    </svg>
-                
-                <div class="lg:block hidden w-full h-[45px] items-center rounded-[10px] bg-white transition_fast"id="search">
+            <div class="w-6/12 flex items-center gap-1 justify-evenly max-xl:w-[30%] max-xl:gap-8   max-lg:w-[70%] max-lg:justify-end ">
+                    @if(Auth::check())
+                    <!-- <div class="w-full h-dvh bg-black/50 fixed top-17 right-0 z-2 invisible opacity-0 group-hover:visible group-hover:opacity-100"></div> -->
+                    <div  class="relative group w-6/12 md:w-3/12">
+                        <div onclick="profile_drap_down('open')">
+                            <div class='px-4 py-3 bg-[#EBECEE] hover:shadow-[0_0_2px_2px_#cccccc] rounded-xl transition_normal text-xs text-center'>{{Auth::user()->name}} خوش آمدی</div>
+
+                        </div>
+                        <div class="w-full h-dvh fixed top-0 right-0 hidden z-2" id="profile_drap_down_item_close" onclick="profile_drap_down('close')"></div>
+                        <div class="sm:w-60 w-42 max-h-0 bg-white absolute top-15 left-0 overflow-y-hidden group-hover:max-h-50 group-hover:border border-zinc-200 transition_normal z-3 flex flex-col gap-2 items-center group-hover:p-2 rounded-xl" id="profile_drap_down_item">
+                            
+                            <a href="{{route('user.profile')}}" class="w-full sm:px-4 px-2 sm:py-2 py-1 hover:bg-(--product) active:bg-(--product) flex gap-2 items-center rounded-xl transition_normal">
+                                <div>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="size-4 max-sm:size-3"><path d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM49.3 464H398.7c-8.9-63.3-63.3-112-129-112H178.3c-65.7 0-120.1 48.7-129 112zM0 482.3C0 383.8 79.8 304 178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3z"/></svg>
+                                </div>
+                                <span class="text-nowrap text-zinc-700 max-sm:text-xs">حساب کاربری</span>
+                            </a>
+                            <a href="{{route('user.logOut')}}" class="w-full sm:px-4 px-2 sm:py-2 py-1 flex gap-2 items-center rounded-xl hover:bg-red-100/30 active:bg-red-100/30 transition_normal">
+                                <svg class="size-4 max-sm:size-3 fill-red-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                                    <path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path>
+                                </svg>
+                                <span class="text-nowrap text-red-500 max-sm:text-xs">خروج از حساب کاربری</span>
+                            </a>
+                            
+                        </div>
+                        
+                    </div>
+
+                    @else
+                    <a href=" {{url('login')}} " class='w-3/12full'>
+                        <span class="font-bold text-sm text-white ">ورود/ثبت‌نام</span>
+                    </a>
+                    @endif
+                    <div class="lg:block hidden w-9/12 h-[45px]  rounded-[10px] bg-white transition_fast"id="search">
                         <form action="{{route('product.searchProduct')}}" method="POST" class="flex gap-2 w-full mx-auto h-full  rounded-lg text-black">
                             @csrf
-                            <button class="cursor-pointer w-[13%] md:w-10 h-full  flex justify-center items-center ">
-                                <svg class="size-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M14.9536 14.9458L21 21M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /> </svg>
+                            <button class="cursor-pointer w-[13%] md:w-10 h-10  flex justify-center items-center p-2">
+                                <svg class="size-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M14.9536 14.9458L21 21M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /> </svg>
                             </button>
-                            <input type="text" name="title" class="w-full h-full outline-none text-(--title) text-[13px]" placeholder="کالای خود را جستوجو کن">
+                            <input type="text" name="title" class="w-[87%] h-full outline-none text-(--title) text-[13px]" placeholder="کالای خود را جستوجو کن">
                         </form>
-                </div>
-                @else
-                <div class=" flex gap-8 items-center text-white text-[20px] text-nowrap ">
-                    <div class=" flex items-center gap-3 text-[14px] font-bold">
-                        <a class = "text-[15px]" href="{{url('login')}}">
-                            ورود / ثبت نام
-                        </a>   
-                    </div>
-                    <div class="lg:block hidden w-full h-[45px]  rounded-[10px] bg-white transition_fast"id="search">
-                            <form action="{{route('product.searchProduct')}}" method="POST" class="flex gap-2 w-full mx-auto h-full  rounded-lg text-black">
-                                @csrf
-                                <button class="cursor-pointer w-[13%] md:w-10 h-10  flex justify-center items-center p-2">
-                                    <svg class="size-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M14.9536 14.9458L21 21M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /> </svg>
-                                </button>
-                                <input type="text" name="title" class="w-[87%] h-full outline-none text-(--title) text-[13px]" placeholder="کالای خود را جستوجو کن">
-                            </form>
                     </div>
                     </div>
-                    @endif
                     <div class='relative group'>
                         <a href="{{route('cart.userCartList')}}" class="flex h-full items-center cursor-pointer" >
                             <svg class="size-7" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"> <circle cx="9" cy="21" r="1" /> <circle cx="20" cy="21" r="1" /> <path d="M1 1h4l2.68 13.39A2 2 0 0 0 9.64 16H19a2 2 0 0 0 2-1.72L23 6H6" /> </svg>
@@ -318,6 +328,8 @@
 
     </div>
         </div>
+
+
     <script>
         const currentRouteName = "{{ Route::currentRouteName() }}";
         console.log(currentRouteName);
@@ -1503,6 +1515,31 @@
                 // console.log(entry)
             // el.parentElement.children[2].innerHTML =trash_icon
         }
+
+
+
+
+        let profile_drap_down_item = document.getElementById('profile_drap_down_item')
+        let profile_drap_down_item_close = document.getElementById('profile_drap_down_item_close')
+        function profile_drap_down(item){
+            if(item == 'open'){
+                console.log('sdfhskhfsd')
+                profile_drap_down_item.classList.remove('max-h-0')
+                profile_drap_down_item.classList.add('max-h-50')
+                profile_drap_down_item.classList.add('border')
+                profile_drap_down_item.classList.add('p-2')
+                profile_drap_down_item_close.classList.remove('hidden')
+            }
+            if(item == 'close'){
+                profile_drap_down_item.classList.add('max-h-0')
+                profile_drap_down_item.classList.remove('max-h-50')
+                  profile_drap_down_item.classList.remove('border')
+                profile_drap_down_item.classList.remove('p-2')
+                profile_drap_down_item_close.classList.add('hidden')
+            }
+            
+        }
+
 
 
     </script>

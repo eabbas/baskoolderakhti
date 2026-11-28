@@ -1,70 +1,10 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
+@extends('header')
 
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>فروشگاه | جستجوی محصولات</title>
-    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
-    <script src="{{ asset('assets/js/tailwind.js') }}"></script>
-    <script src="{{ asset('assets/js/filters.js') }}"></script>
-    <script src="{{ asset('assets/js/jquery.js') }}"></script>
-</head>
-
-<body class="m-0 bg-gray-200 ">
-<header class = "w-full bg-[#0B304A]  max-lg:h-30">
-    <div class="max-w-[1800px] min-w-[325px] mx-auto flex flex-col max-lg:px-3 py-4">
-        <div class="w-full flex items-center gap-30 max-lg:pb-2 max-xl:gap-5  max-lg:justify-between">
-           
-
-   <div class="w-[25%] flex items-center justify-end gap-4 max-lg:hidden lg:mb-3">
-       <div class="w-[80px] ">
-           <img src="{{asset('assets/img/file_00000000527881f4835e03acef97b338.png')}}" class = "w-[80px]" alt="">
-       </div>
-                <div class="flex flex-col gap-2 items-start text-white">
-                    <span class = "text-[35px] font-bold text-nowrap">ترازو درختی</span>
-                    <span class = "text-[14px] text-nowrap">دقت در اندازه گیری و اعتبار در کسب و کار</span>
-                </div>
-            </div>
-            <svg class = "size-8 fill-white lg:hidden"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M0 88C0 74.7 10.7 64 24 64H424c13.3 0 24 10.7 24 24s-10.7 24-24 24H24C10.7 112 0 101.3 0 88zM0 248c0-13.3 10.7-24 24-24H424c13.3 0 24 10.7 24 24s-10.7 24-24 24H24c-13.3 0-24-10.7-24-24zM448 408c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24s10.7-24 24-24H424c13.3 0 24 10.7 24 24z"/></svg>
-            <div class="w-[70%] flex items-center justify-around gap-10 max-2xl:gap-5 max-2xl:w-[80%] text-white  text-[18px]  parent_font max-lg:hidden">
-                <a class = " text-center fonts" href="">تماس باما</a>
-                <a class = " text-center fonts" href="">درباره ما</a>
-                <a class = " text-center fonts" href="">محصولات خدمات</a>
-                <a class = " text-center fonts" href="">صفحه اصلی</a>
-            </div>
-             <div class="w-[35%] flex items-center text-white gap-20  max-xl:w-[30%] max-xl:gap-8 max-lg:w-[5%] ">
-                 <div class="w-[370px] h-[45px] bg-white rounded-[10px] flex max-lg:hidden">
-                     <input class = "w-[85%]  outline-none text-black text-right " type="text" name="" id="" placeholder = "...جستو جوی محصول و برند">
-                     <div class="w-[15%] flex items-center justify-center ">
-                         <svg class = "size-6 " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M384 208A176 176 0 1 0 32 208a176 176 0 1 0 352 0zM343.3 366C307 397.2 259.7 416 208 416C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208c0 51.7-18.8 99-50 135.3L507.3 484.7c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0L343.3 366z"></svg>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-4  text-nowrap max-lg:justify-between relative ">
-                        <span class = "max-lg:hidden">سبد خرید</span>
-                        <div class="w-[16px] h-[16px] bg-[#E5A728] rounded-full absolute top-0 left-6 flex items-center justify-center">
-                            <span>0</span>
-                        </div>
-                        <svg class = "size-10 fill-white max-lg:size-8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
-                    </div>
-            </div>
-         
-        </div>
-        <div class="w-full h-[45px] bg-white rounded-[20px] flex lg:hidden">
-            <input class = "w-[85%]  outline-none text-black text-right " type="text" name="" id="" placeholder = "...جستو جوی محصول و برند">
-            <div class="w-[15%] flex items-center justify-center ">
-                <svg class = "size-6 " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M384 208A176 176 0 1 0 32 208a176 176 0 1 0 352 0zM343.3 366C307 397.2 259.7 416 208 416C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208c0 51.7-18.8 99-50 135.3L507.3 484.7c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0L343.3 366z"></svg>
-            </div>
-        </div>
-    </div>
+@section('content')
 </header>
-    <!-- <div class="h-[38px] bg-white border-b border-[#e4e4e7] flex items-center justify-center text-[#71717a] text-xs">
-        ارسال رایگان برای سفارش‌های بالای ۱ میلیون تومان
-    </div> -->
-
     
 
-    <main class="max-w-[1280px] mx-auto my-4 md:my-6 px-3 md:px-5 text-[#001020]">
+    <main class="max-w-[1280px] mx-auto my-4 md:my-6 px-3 md:px-5 text-[#001020] pt-3">
         <div class=" text-xs mb-[18px]">خانه / <b>جستجو</b></div>
 
          <div class="flex items-end justify-between gap-2.5 mb-[18px]">
@@ -284,6 +224,4 @@
 
     </script>
     <script src="{{ asset('assets/js/filterStore.js') }}"></script>
-</body>
-
-</html>
+@endsection

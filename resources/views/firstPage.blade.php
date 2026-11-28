@@ -26,7 +26,7 @@
     </div>
 </div> -->
 
-<div class="w-full bg-[#031522]">
+<div class="w-full bg-[#031522] md:pt-0 pt-5">
 
 <div class="w-11/12  mx-auto flex gap-5 pt-10 max-lg:pt-5 max-lg:gap-3 items-center max-lg:justify-start rounded-[10px] overflow-x-auto [&::-webkit-scrollbar]:w-[2px] [&::-webkit-scrollbar-thumb]:bg-[#0E2E48] [&::-webkit-scrollbar-thumb]:rounded-full">
 
