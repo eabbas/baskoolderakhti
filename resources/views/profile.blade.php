@@ -40,22 +40,28 @@
     .hover\:shadow-\[\#0a6fd6\]\/30:hover { --tw-shadow-color: rgba(224, 168, 0, 0.30) !important; }
 </style>
 <div class="max-w-full mx-auto">
-    
+
+    <div id = "messagee"  class="p-5 mx-8 rounded-lg shadow-lg bg-[#0B304A] fixed top-5 left-10 z-40 flex justify-center items-center transition-all duration-300 opacity-0">
+        <span  class = "font-bold text-sm text-white">تغییرات با موفقبت ذخیره شد ✔</span>
+    </div>
     <!-- عنوان صفحه با استایل جدید -->
     <div class="mb-8">
         <div class="flex items-center justify-between flex-wrap gap-4">
             <div class="flex items-center gap-4">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#1B84FF] to-[#0a6fd6] flex items-center justify-center text-white shadow-lg shadow-[#1B84FF]/25">
-                    <i class="fas fa-user-circle text-2xl"></i>
+                <div class="w-20 h-20 rounded-2xl  flex items-center justify-center">
+                    @if(Auth::user()->path != null)
+                    <img class = "w-full h-full bg-center bg-cover rounded-full" src="{{asset('/storage/user_medias/' . Auth::user()->path)}}" alt="" id = "img_profile">
+                    @else
+                    <img class = "w-full h-full bg-center bg-cover rounded-full" src="{{asset('/assets/img/images.jfif')}}" alt="" id = "img_profile">
+                    @endif
                 </div>
                 <div>
                     <h2 class="text-2xl font-bold text-[#1e293b]">پروفایل کاربر</h2>
                     <p class="text-sm text-[#9A9CAE] mt-0.5">اطلاعات شخصی خود را مدیریت کنید</p>
+                    <span>حساب تایید شده</span>
                 </div>
             </div>
-            <span class="px-4 py-2 bg-[#FBC830] text-[#1B84FF] text-sm font-medium rounded-xl border border-[#1B84FF]/20">
-                <i class="fas fa-check-circle ml-1"></i> حساب تایید شده
-            </span>
+           
         </div>
     </div>
 
@@ -139,12 +145,7 @@
                                            class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-[#DBDFE9] bg-[#F5F5F5]/50 text-[#1e293b] focus:ring-2 focus:ring-[#1B84FF] focus:border-transparent transition-all">
                                 </div>
                             </div>
-                         
-
-                            <div>
-                              <img src="" alt="" id = "img_profile">
-                        </div>
-
+                        
 
                         <div class="flex flex-wrap gap-3 mt-6 pt-5 border-t border-[#DBDFE9] ">
                             <button id="profileFormButton" type="submit" class="px-6 py-2.5 bg-[#FBC830] hover:bg-[#0a6fd6] text-white font-medium rounded-xl transition-all flex items-center gap-2 shadow-lg shadow-[#1B84FF]/20 hover:shadow-[#0a6fd6]/30">
@@ -221,7 +222,11 @@
     let header_avatar = document.getElementById('header_avatar');
     let profile_avatar = document.getElementById('profile_avatar');
     let new_password = document.getElementById('new_password');
+    let messagee = document.getElementById('messagee');
+    let header_profile_img = document.getElementById('header_profile_img');
     let new_password_confirmation = document.getElementById('new_password_confirmation');
+    let footer_img = document.getElementById('footer_img');
+
 
 
 
@@ -271,17 +276,21 @@
     
     profileFormButton.addEventListener('click',()=>{
         let formdata = new FormData()
-        console.log(email_input.value)
-        formdata.append('name' , name_input.value)
-        formdata.append('family' , family_input.value)
-        formdata.append('phonenumber' , phone_input.value)
-        formdata.append('email' , email_input.value)
-        formdata.append('file' , img_input.files[0])
-        console.log(formdata.get('name'))
-        console.log(formdata.get('family'))
-        console.log(formdata.get('phonenumber'))
-        console.log(formdata.get('email'))
-        console.log(formdata.get('file').name)
+        if(name_input.value !== ""){
+            formdata.append('name' , name_input.value)
+        }
+        if(family_input.value !== ""){
+            formdata.append('family' , family_input.value)
+        }
+        if(phone_input.value !== ""){
+            formdata.append('phoneNumber' , phone_input.value)
+        }
+        if(email_input.value !== ""){
+            formdata.append('email' , email_input.value)
+        }
+        if(img_input.value !== ""){
+            formdata.append('file' , img_input.files[0])
+        }
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': "{{ csrf_token() }}"
@@ -292,14 +301,21 @@
             type:"POST",
             data: formdata,
             contentType: false,
-            processDate: false,
+            processData: false,
             success:function(data){
-                console.log(data)
+                console.log(data.phoneNumber)
                 name_input.value=data.name;
                 family_input.value=data.family;
                 email_input.value=data.email;
                 phone_input.value=data.phoneNumber;
-                img_input.value=data.path;
+                messagee.classList.remove('opacity-0')
+                setTimeout(function(){
+                    document.getElementById('messagee').classList.add('opacity-0')
+                }, 4000);
+                img_profile.src = `{{asset('/storage/user_medias/${data.path}')}}`
+                header_profile_img.src = `{{asset('/storage/user_medias/${data.path}')}}`
+                footer_img.src = `{{asset('/storage/user_medias/${data.path}')}}`
+
             },
             error:function(){
                 alert('banana');

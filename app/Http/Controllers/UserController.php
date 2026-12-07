@@ -210,7 +210,6 @@ class UserController extends Controller
     // }
 
     public function editProfile(Request $request , User $user){
-        Log::info($request->file);
         if($request->name!=null){
             $user->name=$request->name;
         }
@@ -223,10 +222,11 @@ class UserController extends Controller
         if($request->email!=null){
             $user->email=$request->email;
         }
-        if($request->file!=null){
-            // $name_img = request()->file('file')->getClientOriginalName();
-            $request->file('file')->storeAs('user_medias' , $request->file , 'public');
-            // $user->path = $name_img;
+        if(isset($request->file)){
+            Log::info("yes");
+            $name_img = $request->file('file')->getClientOriginalName();
+            $request->file('file')->storeAs('user_medias' , $name_img , 'public');
+            $user->path = $name_img;
         }
         $user->save();
         return response()->json($user);

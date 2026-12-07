@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="{{asset('assets/css/index.css')}}">
     <link rel="stylesheet" href="{{asset('assets/css/jodit.css')}}">
     <link rel="stylesheet" href="{{asset('assets/css/style.css')}}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"> -->
     <script>
         let url="{{ url('/') }}/"
         let api="{{ url('/api') }}/"
@@ -1444,10 +1444,15 @@
                                 rounded-xl border border-transparent
                                 hover:border-slate-200 hover:bg-slate-50
                                 transition-all duration-200">
-
-                                <img src="{{asset('assets/img/file_0000000032ac81f499cdabd6758572c0.png')}}"
+                                @if(Auth::user()->path != null)
+                                <img id = "header_profile_img" src="{{asset('/storage/user_medias/' . Auth::user()->path)}}"
                                     class="size-9 rounded-xl object-cover"
                                     alt="پروفایل">
+                                    @else
+                                    <img id = "header_profile_img" src=""
+                                        class="size-9 rounded-xl object-cover"
+                                        alt="پروفایل">
+                                    @endif
                             <!-- @if(!Auth::user()->main_image)
                             @else
                                 <img src="{{ asset('storage/' . Auth::user()->main_image) }}"
@@ -1741,10 +1746,17 @@
                        justify-center gap-1.5 relative cursor-pointer">
 
                 @if (Auth::check())
-                    <img src="{{asset('assets/img/file_0000000032ac81f499cdabd6758572c0.png')}}"
-                        class="size-[25px] rounded-full object-cover
-                               ring-2 ring-slate-100"
-                        alt="پروفایل" onclick="pup_up_profil('open')">
+                    @if(Auth::user()->path != null)
+                    <img src="{{asset('storage/user_medias/' . Auth::user()->path)}}"
+                    class="size-[25px] rounded-full object-cover
+                    ring-2 ring-slate-100"
+                    alt="پروفایل" onclick="pup_up_profil('open')" id = "footer_img">
+                    @else
+                    <img src="{{asset('/assets/img/images.jfif')}}"
+                    class="size-[25px] rounded-full object-cover
+                    ring-2 ring-slate-100"
+                    alt="پروفایل" onclick="pup_up_profil('open')" id = "footer_img">
+                    @endif
                 @else
                     <a href="{{ route('login') }}">
                         <svg viewBox="0 0 24 24" class="size-[22px]" fill="none"
