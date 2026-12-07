@@ -27,6 +27,7 @@ use App\Http\Middleware\checkAccess;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use App\Models\role_permision;
+use App\Models\permision;
 
 
 Route::get('/permision',function(){
@@ -82,7 +83,7 @@ Route::group([
         Route::get('/index' , 'index')->middleware(authUser::class)->middleware(checkAccess::class . ':story_list')->name('index');
         Route::get('/edit/{main_store}' , 'edit')->middleware(authUser::class)->middleware(checkAccess::class . ':story_edit')->name('edit');
         Route::post('/update' , 'update')->middleware(authUser::class)->middleware(checkAccess::class . ':story_edit')->name('update');
-        Route::post('/add/store' , 'add_store')->middleware(authUser::class)->middleware(checkAccess::class . ':story_add_store')->name('add_store');
+        Route::post('/add/store' , 'add_store')->name('add_store');
         Route::get('/store/content/{main_store}' , 'store_content')->name('store_content');
 });
 
@@ -279,3 +280,5 @@ Route::get('/login/amir' , function(){
     $user = Auth::user();
     return view("admin.user.document_login_amir" , ['user' => $user]);
 });
+
+

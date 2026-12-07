@@ -355,7 +355,7 @@
             <!-- شماره موبایل -->
             <div class="mb-4">
                 <label class="vafadar-label">عکس</label>
-                <input type="file" name="img"  class="vafadar-input" required>
+                <input type="file" name="img"  class="vafadar-input" required accept = "image/*">
             </div>
 
          

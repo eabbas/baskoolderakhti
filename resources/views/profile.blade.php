@@ -126,8 +126,27 @@
                                 </div>
                             </div>
 
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-[#1e293b] mb-1.5">
+                                     عکس <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[#9A9CAE]">
+                                        <i class="fas fa-phone text-sm"></i>
+                                    </span>
+                                    <input id="img_input" type="file" accept = "image/*" name="file" 
+                                           class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-[#DBDFE9] bg-[#F5F5F5]/50 text-[#1e293b] focus:ring-2 focus:ring-[#1B84FF] focus:border-transparent transition-all">
+                                </div>
+                            </div>
+                         
 
-                        <div class="flex flex-wrap gap-3 mt-6 pt-5 border-t border-[#DBDFE9]">
+                            <div>
+                              <img src="" alt="" id = "img_profile">
+                        </div>
+
+
+                        <div class="flex flex-wrap gap-3 mt-6 pt-5 border-t border-[#DBDFE9] ">
                             <button id="profileFormButton" type="submit" class="px-6 py-2.5 bg-[#FBC830] hover:bg-[#0a6fd6] text-white font-medium rounded-xl transition-all flex items-center gap-2 shadow-lg shadow-[#1B84FF]/20 hover:shadow-[#0a6fd6]/30">
                                 <i class="fas fa-save"></i>
                                 ذخیره تغییرات
@@ -193,6 +212,8 @@
     let name_input = document.getElementById('name_input');
     let family_input = document.getElementById('family_input');
     let email_input = document.getElementById('email_input');
+    let img_input = document.getElementById('img_input');
+    let img_profile = document.getElementById('img_profile');
     let phone_input = document.getElementById('phone_input');
     let user_id_input = document.getElementById('user_id_input');
     let profile_name = document.getElementById('profile_name');
@@ -249,6 +270,18 @@
 
     
     profileFormButton.addEventListener('click',()=>{
+        let formdata = new FormData()
+        console.log(email_input.value)
+        formdata.append('name' , name_input.value)
+        formdata.append('family' , family_input.value)
+        formdata.append('phonenumber' , phone_input.value)
+        formdata.append('email' , email_input.value)
+        formdata.append('file' , img_input.files[0])
+        console.log(formdata.get('name'))
+        console.log(formdata.get('family'))
+        console.log(formdata.get('phonenumber'))
+        console.log(formdata.get('email'))
+        console.log(formdata.get('file').name)
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': "{{ csrf_token() }}"
@@ -256,22 +289,17 @@
         })
         $.ajax({
             url:"{{url('user/edit/profile/')}}/"+user_id_input.value,
-            type:"post",
-            dataType:"json",
-            data:{
-                'name':name_input.value,
-                'family':family_input.value,
-                'email':email_input.value,
-                'phoneNumber':phone_input.value,
-            },
+            type:"POST",
+            data: formdata,
+            contentType: false,
+            processDate: false,
             success:function(data){
                 console.log(data)
                 name_input.value=data.name;
                 family_input.value=data.family;
                 email_input.value=data.email;
                 phone_input.value=data.phoneNumber;
-                profile_name.innerHTML=data.name;
-                profile_email.innerHTML=data.email;
+                img_input.value=data.path;
             },
             error:function(){
                 alert('banana');
