@@ -13,7 +13,20 @@
     }
 </style>
 <body class = "relative">
+     <div class="w-100 h-0 fixed overflow-hidden overflow-y-auto flex flex-col transition-all duration-300 bg-white rounded-[18px] z-60 top-35 left-15 p-0 max-sm:top-10 max-sm:w-65 max-sm:translate-x-1/2 max-sm:right-1/2 gap-5" id = "seraching">
+        <span>جستوجو...</span>
+             <div class="w-full h-[45px] items-center rounded-[10px] flex  transition_fast border-1 border-gray-300 bg-gray-300 gap-3 pr-3"id="search">
+                <svg onclick = "search_product()" class = "size-4 fill-white cursor-pointer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M368 208A160 160 0 1 0 48 208a160 160 0 1 0 320 0zM337.1 371.1C301.7 399.2 256.8 416 208 416C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208c0 48.8-16.8 93.7-44.9 129.1L505 471c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0L337.1 371.1z"/></svg>
+                <form action="{{route('product.searchProduct')}}" method="POST" class="flex gap-2 w-full mx-auto h-full  rounded-lg text-black">
+                    @csrf
+                    <input type="text" name="title" class="w-full h-full outline-none text-(--title) text-[13px] " placeholder="کالای خود را جستوجو کن">
+                    <button class="cursor-pointer w-[13%] md:w-10 h-full  flex justify-center items-center ">
+                    </button>
+                </form>
+            </div>
+        </div>
     <div class="w-full h-dvh top-0 fixed z-50 bg-black/50 invisible opacity-0 transition-all duration-300  " onclick = "bar_menu()" id = "document_black"></div>
+    <div class="w-full h-dvh top-0 fixed z-50 bg-black/50 invisible opacity-0 transition-all duration-300  " onclick = "search_product()" id = "document_black_two"></div>
     <div class="fixed w-70 h-[97%] bg-[#091E2F] z-50 p-3 text-white flex flex-col bottom-0 m-3 top-1 rounded-[15px] translate-x-150 transition-all duration-300 gap-5" id = "menu">
             <div class="w-full  flex items-center justify-between  ">
                 <div class="flex items-center text-[22px] gap-3 text-nowrap  ">
@@ -35,7 +48,7 @@
             <div class="flex flex-row-reverse gap-3  text-[20px]">
                 <span>محصولات</span>
                 <xml version="1.0" encoding="utf-8">
-                    <svg class = "size-8 fill-white" viewBox="0 0 24 24"  xmlns="http://www.w3.org/2000/svg">
+                    <svg class = "size-8 fill-white " viewBox="0 0 24 24"  xmlns="http://www.w3.org/2000/svg">
                         <path d="M15.5777 3.38197L17.5777 4.43152C19.7294 5.56066 20.8052 6.12523 21.4026 7.13974C22 8.15425 22 9.41667 22 11.9415V12.0585C22 14.5833 22 15.8458 21.4026 16.8603C20.8052 17.8748 19.7294 18.4393 17.5777 19.5685L15.5777 20.618C13.8221 21.5393 12.9443 22 12 22C11.0557 22 10.1779 21.5393 8.42229 20.618L6.42229 19.5685C4.27063 18.4393 3.19479 17.8748 2.5974 16.8603C2 15.8458 2 14.5833 2 12.0585V11.9415C2 9.41667 2 8.15425 2.5974 7.13974C3.19479 6.12523 4.27063 5.56066 6.42229 4.43152L8.42229 3.38197C10.1779 2.46066 11.0557 2 12 2C12.9443 2 13.8221 2.46066 15.5777 3.38197Z" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"/>
                         <path d="M21 7.5L17 9.5M12 12L3 7.5M12 12V21.5M12 12C12 12 14.7426 10.6287 16.5 9.75C16.6953 9.65237 17 9.5 17 9.5M17 9.5V13M17 9.5L7.5 4.5" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"/>
                     </svg>
@@ -84,9 +97,9 @@
         </div>
     </div>
 
-    <header class = "max-w-[2500px] min-w-[325px] mx-auto bg-[#0B304A] mt-30">
+    <header class = "max-w-[2500px] min-w-[325px] mx-auto bg-[#0B304A] mt-20">
         <div class="w-full  translate-x-1/2 right-1/2 mx-auto bg-[#0E2E48] top-0 fixed  z-40">
-        <div class="w-11/12  mx-auto flex flex-col  2xl:max-w-[2100px]">
+        <div class="w-11/12  mx-auto flex flex-col  2xl:max-w-[2100px] my-5">
             <div class="flex items-center gap-7 max-xl:gap-2  max-lg:hidden max-lg:gap-2  my-3">
                 <div class="flex items-center text-white gap-3 font-bold">
                     <svg class = "size-6 fill-[#F5B83D]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M375.8 275.2c-16.4-7-35.4-2.4-46.7 11.4l-33.2 40.6c-46-26.7-84.4-65.1-111.1-111.1L225.3 183c13.8-11.3 18.5-30.3 11.4-46.7l-48-112C181.2 6.7 162.3-3.1 143.6 .9l-112 24C13.2 28.8 0 45.1 0 64v0C0 300.7 183.5 494.5 416 510.9c4.5 .3 9.1 .6 13.7 .8c0 0 0 0 0 0c0 0 0 0 .1 0c6.1 .2 12.1 .4 18.3 .4l0 0c18.9 0 35.2-13.2 39.1-31.6l24-112c4-18.7-5.8-37.6-23.4-45.1l-112-48zM447.7 480C218.1 479.8 32 293.7 32 64v0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0c0-3.8 2.6-7 6.3-7.8l112-24c3.7-.8 7.5 1.2 9 4.7l48 112c1.4 3.3 .5 7.1-2.3 9.3l-40.6 33.2c-12.1 9.9-15.3 27.2-7.4 40.8c29.5 50.9 71.9 93.3 122.7 122.7c13.6 7.9 30.9 4.7 40.8-7.4l33.2-40.6c2.3-2.8 6.1-3.7 9.3-2.3l112 48c3.5 1.5 5.5 5.3 4.7 9l-24 112c-.8 3.7-4.1 6.3-7.8 6.3c-.1 0-.2 0-.3 0z"></svg>
@@ -99,7 +112,7 @@
                 </div>
             </div>
             <div class="w-full  flex items-center gap-2 max-lg:pb-2  max-lg:justify-between max-lg:py-4 ">
-                <div class="w-3/12 flex items-center mb-3 gap-4 max-lg:hidden ">
+                <div class="w-4/12 flex items-center mb-3 gap-4 max-lg:hidden ">
                     <div class="w-[80px]">
                         <img src="{{asset('assets/img/file_00000000527881f4835e03acef97b338.png')}}" class = "w-[80px]" alt="">
                     </div>
@@ -108,7 +121,7 @@
                     <span class = "text-[14px] text-nowrap ">دقت در اندازه گیری و اعتبار در کسب و کار</span>
                 </div>
             </div>
-            <div class="w-5/12 flex items-center justify-around gap-5  max-2xl:w-[80%] text-white  text-[16px] font-bold   parent_font max-lg:hidden ">
+            <div class="w-7/12 flex items-center justify-around gap-5  max-2xl:w-[80%] text-white  text-[16px] font-bold   parent_font max-lg:hidden ">
                 <a class = " text-center fonts text-nowrap" href="{{route('firstpage')}}">صفحه اصلی</a>
                 <a class = " text-center fonts text-nowrap" href="">محصولات خدمات</a>
                 <a class = " text-center fonts text-nowrap" href="{{route('about_as')}}">درباره ما</a>
@@ -116,8 +129,10 @@
             </div>
             <svg  onclick = "bar_menu()" class = "size-6 fill-white lg:hidden"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M0 88C0 74.7 10.7 64 24 64H424c13.3 0 24 10.7 24 24s-10.7 24-24 24H24C10.7 112 0 101.3 0 88zM0 248c0-13.3 10.7-24 24-24H424c13.3 0 24 10.7 24 24s-10.7 24-24 24H24c-13.3 0-24-10.7-24-24zM448 408c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24s10.7-24 24-24H424c13.3 0 24 10.7 24 24z"/></svg>
 
-            <div class="w-5/12 flex items-center  gap-5 justify-between max-xl:w-[30%] max-xl:gap-8   max-lg:w-[70%] max-lg:justify-end ">
+            <div class="w-2/12 flex items-center  gap-7 justify-center max-xl:w-[30%] max-xl:gap-8   max-lg:w-[70%] max-lg:justify-end ">
                 @if(Auth::check())
+                <svg onclick = "search_product()" class = "size-8 max-sm:size-5 fill-white cursor-pointer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M368 208A160 160 0 1 0 48 208a160 160 0 1 0 320 0zM337.1 371.1C301.7 399.2 256.8 416 208 416C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208c0 48.8-16.8 93.7-44.9 129.1L505 471c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0L337.1 371.1z"/></svg>
+
                   <div  class="relative group">
                             <div onclick="profile_drap_down('open')">
                                 <div class='px-4 py-3 bg-[#EBECEE] hover:shadow-[0_0_2px_2px_#cccccc] rounded-xl transition_normal max-xl:text-sm max-sm:text-xs max-lg:hidden'>{{Auth::user()->name}} خوش آمدید</div>
@@ -148,23 +163,17 @@
                         </div>
                   
                 </div>
-                <div class="lg:block hidden w-full h-[45px] items-center rounded-[10px] bg-white transition_fast"id="search">
-                        <form action="{{route('product.searchProduct')}}" method="POST" class="flex gap-2 w-full mx-auto h-full  rounded-lg text-black">
-                            @csrf
-                            <button class="cursor-pointer w-[13%] md:w-10 h-full  flex justify-center items-center ">
-                                <svg class="size-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M14.9536 14.9458L21 21M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /> </svg>
-                            </button>
-                            <input type="text" name="title" class="w-full h-full outline-none text-(--title) text-[13px]" placeholder="کالای خود را جستوجو کن">
-                        </form>
-                </div>
+               
                 @else
+                <svg onclick = "search_product()" class = "size-8 max-sm:size-5 fill-white cursor-pointer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M368 208A160 160 0 1 0 48 208a160 160 0 1 0 320 0zM337.1 371.1C301.7 399.2 256.8 416 208 416C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208c0 48.8-16.8 93.7-44.9 129.1L505 471c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0L337.1 371.1z"/></svg>
                 <div class="w-full flex gap-8 items-center text-white text-[20px] text-nowrap">
                     <div class=" flex items-center gap-3 text-[14px] font-bold">
                         <a class = "text-[15px]" href="{{url('login')}}">
                             ورود / ثبت نام
                         </a>   
                     </div>
-                    <div class="lg:block hidden w-full h-[45px]  rounded-[10px] bg-white transition_fast"id="search">
+
+                    <!-- <div class="lg:block hidden w-full h-[45px]  rounded-[10px] bg-white transition_fast"id="search">
                             <form action="{{route('product.searchProduct')}}" method="POST" class="flex gap-2 w-full mx-auto h-full  rounded-lg text-black">
                                 @csrf
                                 <button class="cursor-pointer w-[13%] md:w-10 h-10  flex justify-center items-center p-2">
@@ -172,12 +181,12 @@
                                 </button>
                                 <input type="text" name="title" class="w-[87%] h-full outline-none text-(--title) text-[13px]" placeholder="کالای خود را جستوجو کن">
                             </form>
-                    </div>
+                    </div> -->
                     </div>
                     @endif
                     <div class='relative group'>
                         <a href="{{route('cart.userCartList')}}" class="flex h-full items-center cursor-pointer" >
-                            <svg class="size-7" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"> <circle cx="9" cy="21" r="1" /> <circle cx="20" cy="21" r="1" /> <path d="M1 1h4l2.68 13.39A2 2 0 0 0 9.64 16H19a2 2 0 0 0 2-1.72L23 6H6" /> </svg>
+                            <svg class="size-7 max-sm:size-5" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"> <circle cx="9" cy="21" r="1" /> <circle cx="20" cy="21" r="1" /> <path d="M1 1h4l2.68 13.39A2 2 0 0 0 9.64 16H19a2 2 0 0 0 2-1.72L23 6H6" /> </svg>
                         </a>
 
                         <!-- <div class="w-full h-dvh bg-black/50 fixed top-0 right-0 z-3"></div> -->
@@ -185,7 +194,7 @@
                             <div class=" w-full flex justify-between items-center">
                                 <div class="flex justify-start items-center gap-3">
                                     <div>
-                                    <svg class="size-7" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"> <circle cx="9" cy="21" r="1" /> <circle cx="20" cy="21" r="1" /> <path d="M1 1h4l2.68 13.39A2 2 0 0 0 9.64 16H19a2 2 0 0 0 2-1.72L23 6H6" /> </svg>
+                                    <svg class="size-7 max-sm:size-5" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"> <circle cx="9" cy="21" r="1" /> <circle cx="20" cy="21" r="1" /> <path d="M1 1h4l2.68 13.39A2 2 0 0 0 9.64 16H19a2 2 0 0 0 2-1.72L23 6H6" /> </svg>
 
                                     </div>
                                     <div class="flex flex-col gap-2 justify-start items-start">
@@ -200,7 +209,7 @@
                             $count = 0;
                             $total_price = 0;
                             ?>
-                            <div class='w-full flex flex-col gap-10 justify-center items-start'>
+                            <div class='w-full flex flex-col gap-10 justify-center items-start bg-blue-500'>
                                 <div id='cart_list' class='w-full  flex flex-col gap-2 max-h-70 overflow-y-auto [&::-webkit-scrollbar]:w-1.5  [&::-webkit-scrollbar-thumb]:bg-(--primary_color)  [&::-webkit-scrollbar-thumb]:rounded-full'>
                                     @if(Auth::check() && count($user->carts))
                                         @foreach($user->carts as $cart)
@@ -326,20 +335,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div id="cart_counter" class='absolute -top-3 -left-3 bg-[#F8C028] px-1.5 py-0.5 text-xs rounded-full cursor-pointer text-white'>{{$count}}</div>
+                        <div id="cart_counter" class='absolute -top-3 -left-3 bg-[#F8C028] flex items-center justify-center w-[15px] h-[15px] text-xs rounded-full cursor-pointer text-white '>{{$count}}</div>
                     </div>
                     
             </div>
         </div>
-        <div class="w-full  bg-white rounded-[20px] transition_fast lg:hidden my-3"id="search">
-            <form action="{{route('product.searchProduct')}}" method="POST" class="flex gap-2 w-full mx-auto   rounded-lg text-black items-center justify-center">
-                @csrf
-                <button class="cursor-pointer w-[13%]  md:w-10   flex justify-center items-center p-2">
-                    <svg class="size-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M14.9536 14.9458L21 21M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /> </svg>
-                </button>
-                <input type="text" name="title" class="w-[87%] h-[40px] outline-none text-(--title)" placeholder="کالای خود را جستوجو کن">
-            </form>
-        </div>
+       
         
 
     </div>
@@ -347,6 +348,7 @@
     <script>
 // mouseleave
 
+      
 
         const currentRouteName = "{{ Route::currentRouteName() }}";
         console.log(currentRouteName);
@@ -359,11 +361,13 @@
             menu.classList.toggle('translate-x-150')
             document_black.classList.toggle('invisible')
             document_black.classList.toggle('opacity-0')
+           
         }
 
-
-
+        
+        
         let entries='';
+        let document_black_two = document.getElementById('document_black_two')
         let cart = document.getElementById('cart');
         let cart_list = document.getElementById('cart_list');
         let cart_counter = document.getElementById('cart_counter');
@@ -372,6 +376,7 @@
         let cart_buttons = document.getElementById('cart_buttons');
         let entry_cart_parent = document.getElementById('entry_cart_parent');
         let entry_cart_submit = document.getElementById('entry_cart_submit');
+        let seraching = document.getElementById('seraching');
         let single_entry_parent = document.getElementById('single_entry_parent');
         let current_product='';
         let product_price='';
@@ -381,6 +386,17 @@
         let parent_div='';
         let entry='';
         
+          
+        function search_product(){
+            seraching.classList.toggle('h-80')
+            seraching.classList.toggle('h-0')
+            seraching.classList.toggle('p-4')
+            seraching.classList.toggle('p-0')
+            document_black_two.classList.toggle('invisible')
+            document_black_two.classList.toggle('opacity-0')
+            // seraching.classList.toggle('invisible')
+        }
+
         function showCart(){
             if(parseInt(cart_counter.innerHTML)!=0){
                 cart.classList.remove('hidden');
@@ -1376,12 +1392,12 @@
        
   
         const route = "{{ request()->path() }}";
-        let cart = document.getElementById('cart');
-        let cart_list = document.getElementById('cart_list');
-        let cart_counter = document.getElementById('cart_counter');
-        let pro_cart_parent_div = document.getElementById('pro_cart_parent_div');
-        let total_price = document.getElementById('total_price');
-        let cart_buttons = document.getElementById('cart_buttons');
+        cart = document.getElementById('cart');
+        cart_list = document.getElementById('cart_list');
+        cart_counter = document.getElementById('cart_counter');
+        pro_cart_parent_div = document.getElementById('pro_cart_parent_div');
+        total_price = document.getElementById('total_price');
+        cart_buttons = document.getElementById('cart_buttons');
 
         function showCart(){
             if(cart_counter.innerHTML!=0){
@@ -1398,7 +1414,7 @@
 
 
 
-        let quantity=0;
+        quantity=0;
         function updateCart(el,id,state) {
             console.log(el)
             quantity = el.parentElement.children[1].children[0].value;

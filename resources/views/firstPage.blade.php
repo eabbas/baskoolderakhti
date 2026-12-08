@@ -33,7 +33,7 @@
   @foreach($main_stores as $key => $store)
   @if(count($store->store) >= 1)
       <section class="project-stories">
-        <div class="story-card" onclick="openStory({{$store->id}})">
+        <div class="story-card flex flex-col items-center justify-center" onclick="openStory({{$store->id}})">
             <div class="story-ring">
                 <img src="{{ asset('/storage/store/' . $store->img) }}" alt="پروژه باسکول">
             </div>
