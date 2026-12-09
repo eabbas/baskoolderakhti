@@ -3,15 +3,14 @@
 
     <div class="max-w-[2100px] min-w-[325px] relative">
         <div class="w-2/3 left-0 top-0 h-full absolute leaner_about z-10 max-lg:w-full max-lg:h-[530px]"></div>
-        <!-- <div class="w-1/2 right-0 top-0 h-full absolute leaner-left z-10 max-lg:hidden"></div> -->
         <div class="w-22/23 flex relative max-lg:flex-col justify-between max-lg:w-full">
             <div class="w-3/5 max-lg:w-full">
                 <img class = "w-full h-full max-lg:h-[210px]" src="{{asset('assets/img/file_00000000151c82439a17a7e2cf35e05d.png')}}" alt="">
             </div>
             <div class="w-2/5  max-xl:w-[40%] flex flex-col items-end text-white z-20  justify-center gap-3 max-lg:p-0 max-lg:pt-5 max-lg:items-center max-lg:w-full   max-lg:order-first pb-5 pt-10">
-                <div class="w-full flex gap-2 font-bold items-center justify-end max-lg:justify-center">
+                <div class="w-full flex gap-2 font-bold items-center justify-end max-lg:justify-center  top-10">
                     <a href="{{route('firstpage')}}">خانه</a>
-                    <svg class = "size-4 fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Pro 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>
+                    <svg class = "size-4 fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>
                     <a href="">درباره ما</a>
                 </div>
               <span class = "text-[60px] text-nowrap max-lg:text-[45px] max-sm:text-[40px] font-bold">درباره <span class = "text-[#FBC830]">ترازوی درختی</span></span>

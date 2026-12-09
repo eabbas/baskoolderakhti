@@ -1,7 +1,7 @@
 @extends('header')
 @section('content')
 
-    <div class="max-w-[21000px] min-w-[320px] relative max-lg:mt-20 mt-35 bg-[#091E2F]">
+    <div class="max-w-[21000px] min-w-[320px] relative max-lg:mt-20 mt-27 bg-[#091E2F]">
         <div class="w-22/23 flex relative max-lg:flex-col justify-end max-lg:w-full">
             <!-- <div class="w-[99%] h-10 absolute bg-[#FBC830] bottom-3 z-30 lg:hidden left-1/2 -translate-x-1/2 -rotate-5 -skew-x-13 max-[380px]:-rotate-7"></div> -->
             <div class="w-4/7  max-lg:w-full right-0 !z-20 bg-[#FBC830] clip-path-phone">
