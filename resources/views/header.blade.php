@@ -129,7 +129,7 @@
             </div>
             <svg  onclick = "bar_menu()" class = "size-6 fill-white lg:hidden"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M0 88C0 74.7 10.7 64 24 64H424c13.3 0 24 10.7 24 24s-10.7 24-24 24H24C10.7 112 0 101.3 0 88zM0 248c0-13.3 10.7-24 24-24H424c13.3 0 24 10.7 24 24s-10.7 24-24 24H24c-13.3 0-24-10.7-24-24zM448 408c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24s10.7-24 24-24H424c13.3 0 24 10.7 24 24z"/></svg>
 
-            <div class="w-2/12 flex items-center  gap-3 justify-center max-xl:w-[30%] max-xl:gap-8   max-lg:w-[70%] max-lg:justify-end ">
+            <div class="w-2/12 flex items-center  gap-3 justify-center max-xl:w-[30%]  max-lg:justify-end max-lg:w-[70%]  max-lg:gap-5">
                 @if(Auth::check())
                 <svg onclick = "search_product()" class = "size-5 fill-white cursor-pointer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M368 208A160 160 0 1 0 48 208a160 160 0 1 0 320 0zM337.1 371.1C301.7 399.2 256.8 416 208 416C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208c0 48.8-16.8 93.7-44.9 129.1L505 471c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0L337.1 371.1z"/></svg>
 
@@ -166,7 +166,7 @@
                
                 @else
                 <svg onclick = "search_product()" class = "size-5 fill-white cursor-pointer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M368 208A160 160 0 1 0 48 208a160 160 0 1 0 320 0zM337.1 371.1C301.7 399.2 256.8 416 208 416C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208c0 48.8-16.8 93.7-44.9 129.1L505 471c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0L337.1 371.1z"/></svg>
-                <div class="w-full flex gap-8 items-center text-white text-[20px] text-nowrap  justify-center">
+                <div class=" flex items-center text-white text-[20px] text-nowrap  justify-center ">
                     <div class=" flex items-center gap-3 text-[14px] font-bold">
                         <a class = "text-[15px]" href="{{url('login')}}">
                             ورود / ثبت نام
