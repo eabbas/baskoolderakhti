@@ -122,10 +122,58 @@
                 </div>
             </div>
             <div class="w-6/12 flex items-center justify-around  max-2xl:w-[80%] text-white text-[16px] font-bold  parent_font max-lg:hidden ">
-                <a class = " text-center fonts text-nowrap" href="{{route('firstpage')}}">صفحه اصلی</a>
-                <a class = " text-center fonts text-nowrap" href="">محصولات خدمات</a>
-                <a class = " text-center fonts text-nowrap" href="{{route('about_as')}}">درباره ما</a>
-                <a class = " text-center fonts text-nowrap" href="{{route('document_phone')}}">تماس باما</a>
+                <a class = "transition-all duration-300 ease-in-out
+hover:text-[#FBC830]
+relative
+after:content-['']
+after:absolute
+after:-bottom-2
+after:right-0
+after:w-0
+after:h-[2px]
+after:bg-[#FBC830]
+after:transition-all
+after:duration-300
+hover:after:w-full text-center fonts text-nowrap" href="{{route('firstpage')}}">صفحه اصلی</a>
+                <a class = "transition-all duration-300 ease-in-out
+hover:text-[#FBC830]
+relative
+after:content-['']
+after:absolute
+after:-bottom-2
+after:right-0
+after:w-0
+after:h-[2px]
+after:bg-[#FBC830]
+after:transition-all
+after:duration-300
+hover:after:w-full text-center fonts text-nowrap" href="">محصولات خدمات</a>
+                <a class = "transition-all duration-300 ease-in-out
+hover:text-[#FBC830]
+relative
+after:content-['']
+after:absolute
+after:-bottom-2
+after:right-0
+after:w-0
+after:h-[2px]
+after:bg-[#FBC830]
+after:transition-all
+after:duration-300
+hover:after:w-full text-center fonts text-nowrap" href="{{route('about_as')}}">درباره ما</a>
+                <a class = "transition-all duration-300 ease-in-out
+hover:text-[#FBC830]
+relative
+after:content-['']
+after:absolute
+after:-bottom-2
+after:right-0
+after:w-0
+after:h-[2px]
+after:bg-[#FBC830]
+after:transition-all
+after:duration-300
+hover:after:w-full text-center fonts text-nowrap" href="{{route('document_phone')}}">تماس باما</a>
             </div>
             <svg  onclick = "bar_menu()" class = "size-6 fill-white lg:hidden"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M0 88C0 74.7 10.7 64 24 64H424c13.3 0 24 10.7 24 24s-10.7 24-24 24H24C10.7 112 0 101.3 0 88zM0 248c0-13.3 10.7-24 24-24H424c13.3 0 24 10.7 24 24s-10.7 24-24 24H24c-13.3 0-24-10.7-24-24zM448 408c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24s10.7-24 24-24H424c13.3 0 24 10.7 24 24z"/></svg>
 
@@ -168,7 +216,19 @@
                 <svg onclick = "search_product()" class = "size-5 fill-white cursor-pointer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M368 208A160 160 0 1 0 48 208a160 160 0 1 0 320 0zM337.1 371.1C301.7 399.2 256.8 416 208 416C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208c0 48.8-16.8 93.7-44.9 129.1L505 471c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0L337.1 371.1z"/></svg>
                 <div class=" flex items-center text-white text-[20px] text-nowrap  justify-center ">
                     <div class=" flex items-center gap-3 text-[14px] font-bold">
-                        <a class = "text-[15px]" href="{{url('login')}}">
+                        <a class = "transition-all duration-300 ease-in-out
+                            hover:text-[#FBC830]
+                            relative
+                            after:content-['']
+                            after:absolute
+                            after:-bottom-2
+                            after:right-0
+                            after:w-0
+                            after:h-[2px]
+                            after:bg-[#FBC830]
+                            after:transition-all
+                            after:duration-300
+                            hover:after:w-full text-[15px]" href="{{url('login')}}">
                             ورود / ثبت نام
                         </a>   
                     </div>

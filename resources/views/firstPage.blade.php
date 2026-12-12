@@ -213,15 +213,15 @@
                         <svg class = "size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M440.6 273.4c4.7-4.5 7.4-10.8 7.4-17.4s-2.7-12.8-7.4-17.4l-176-168c-9.6-9.2-24.8-8.8-33.9 .8s-8.8 24.8 .8 33.9L364.1 232 24 232c-13.3 0-24 10.7-24 24s10.7 24 24 24l340.1 0L231.4 406.6c-9.6 9.2-9.9 24.3-.8 33.9s24.3 9.9 33.9 .8l176-168z"/></svg>
                             </a>
                         </div>
-                        <div class="w-[60%] flex flex-col gap-2 items-end text-white max-lg:justify-center ">
-                            <span class = "text-[22px] max-lg:text-[18px] lg:text-nowrap text-nowrap">فروشگاهای سوپرمارکت ها</span>
+                        <div class="w-[60%] flex flex-col gap-2 text-white max-lg:justify-center items-start">
+                            <span class = "text-[20px] max-lg:text-[18px] lg:text-nowrap text-nowrap">فروشگاهای سوپرمارکت ها</span>
                             <span class = "text-[18px] max-lg:text-[15px] text-gray-400">ترازوهای فروشگاهی</span>
                         </div>
                         <div class="w-[20%] bg-black/20 flex items-center  justify-center">
 
                             <xml version="1.0" encoding="iso-8859-1">
                                 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-                                <svg class = "size-13 fill-white max-lg:size-10" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
+                                <svg class = "size-11 fill-white max-lg:size-10" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
                                 viewBox="0 0 442.548 442.548"
  xml:space="preserve">
  <g>
@@ -254,14 +254,14 @@ C382.837,10.843,371.985,0,358.612,0H81.106c-13.38,0-24.219,10.848-24.219,24.225c
                         <svg class = "size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M440.6 273.4c4.7-4.5 7.4-10.8 7.4-17.4s-2.7-12.8-7.4-17.4l-176-168c-9.6-9.2-24.8-8.8-33.9 .8s-8.8 24.8 .8 33.9L364.1 232 24 232c-13.3 0-24 10.7-24 24s10.7 24 24 24l340.1 0L231.4 406.6c-9.6 9.2-9.9 24.3-.8 33.9s24.3 9.9 33.9 .8l176-168z"/></svg>
                             </a>
                         </div>
-                        <div class="w-[60%] flex flex-col gap-2 text-white max-lg:justify-center items-end">
-                            <span class = "text-[22px] max-lg:text-[18px] lg:text-nowrap">کارخانه های تولیدی ها</span>
+                        <div class="w-[60%] flex flex-col gap-2 text-white max-lg:justify-center items-start">
+                            <span class = "text-[20px] max-lg:text-[18px] lg:text-nowrap">کارخانه های تولیدی ها</span>
                             <span class = "text-[18px] max-lg:text-[15px] text-gray-400">ترازو های صنعتی و دقیق</span>
                         </div>
                         <div class="w-[20%] flex items-center justify-center">
 <xml version="1.0" encoding="utf-8">
 
-<svg class = "size-13 fill-white max-lg:size-10" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
+<svg class = "size-11 fill-white max-lg:size-10" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
  width="800px" height="800px" viewBox="0 0 24 24" enable-background="new 0 0 24 24" xml:space="preserve">
 <path d="M4,18v2h4v-2H4 M4,14v2h10v-2H4 M10,18v2h4v-2H10 M16,14v2h4v-2H16 M16,18v2h4v-2H16 M2,22V8l5,4V8l5,4V8l5,4l1-10h3l1,10
 v10H2z"/>
@@ -278,12 +278,12 @@ v10H2z"/>
                         <svg class = "size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M440.6 273.4c4.7-4.5 7.4-10.8 7.4-17.4s-2.7-12.8-7.4-17.4l-176-168c-9.6-9.2-24.8-8.8-33.9 .8s-8.8 24.8 .8 33.9L364.1 232 24 232c-13.3 0-24 10.7-24 24s10.7 24 24 24l340.1 0L231.4 406.6c-9.6 9.2-9.9 24.3-.8 33.9s24.3 9.9 33.9 .8l176-168z"/></svg>
                             </a>
                         </div>
-                        <div class="w-[60%] flex flex-col gap-2 text-white max-lg:justify-center items-end">
-                            <span class = "text-[22px] max-lg:text-[18px] lg:text-nowrap">صنایع غذایی و رستوران ها</span>
+                        <div class="w-[60%] flex flex-col gap-2 text-white max-lg:justify-center items-start">
+                            <span class = "text-[20px] max-lg:text-[18px] lg:text-nowrap">صنایع غذایی و رستوران ها</span>
                             <span class = "text-[18px] max-lg:text-[15px] text-gray-400">ترازوهای اشپزخانه و صنعتی</span>
                         </div>
                         <div class="w-[20%] flex items-center justify-center">
-                            <svg class = "size-13 fill-white max-lg:size-10" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="#ffff" stroke="#0000"> <g id="SVGRepo_bgCarrier" stroke-width="0"/> <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/> <g id="SVGRepo_iconCarrier"> <title>ionicons-v5-p</title> <path d="M57.49,47.74,425.92,416.17a37.28,37.28,0,0,1,0,52.72h0a37.29,37.29,0,0,1-52.72,0l-90-91.55A32,32,0,0,1,274,354.91v-5.53a32,32,0,0,0-9.52-22.78l-11.62-10.73a32,32,0,0,0-29.8-7.44h0A48.53,48.53,0,0,1,176.5,295.8L91.07,210.36C40.39,159.68,21.74,83.15,57.49,47.74Z" style="fill:white;stroke:#0000;stroke-linejoin:round;stroke-width:32px"/> <path d="M400,32l-77.25,77.25A64,64,0,0,0,304,154.51v14.86a16,16,0,0,1-4.69,11.32L288,192" style="fill:white;stroke:white;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"/> <path d="M320,224l11.31-11.31A16,16,0,0,1,342.63,208h14.86a64,64,0,0,0,45.26-18.75L480,112" style="fill:white;stroke:white;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"/> <line x1="440" y1="72" x2="360" y2="152" style="fill:white;stroke:white;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"/> <path d="M200,368,100.28,468.28a40,40,0,0,1-56.56,0h0a40,40,0,0,1,0-56.56L128,328" style="fill:white;stroke:#0000;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"/> </g> </svg>
+                            <svg class = "size-11 fill-white max-lg:size-10" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="#ffff" stroke="#0000"> <g id="SVGRepo_bgCarrier" stroke-width="0"/> <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/> <g id="SVGRepo_iconCarrier"> <title>ionicons-v5-p</title> <path d="M57.49,47.74,425.92,416.17a37.28,37.28,0,0,1,0,52.72h0a37.29,37.29,0,0,1-52.72,0l-90-91.55A32,32,0,0,1,274,354.91v-5.53a32,32,0,0,0-9.52-22.78l-11.62-10.73a32,32,0,0,0-29.8-7.44h0A48.53,48.53,0,0,1,176.5,295.8L91.07,210.36C40.39,159.68,21.74,83.15,57.49,47.74Z" style="fill:white;stroke:#0000;stroke-linejoin:round;stroke-width:32px"/> <path d="M400,32l-77.25,77.25A64,64,0,0,0,304,154.51v14.86a16,16,0,0,1-4.69,11.32L288,192" style="fill:white;stroke:white;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"/> <path d="M320,224l11.31-11.31A16,16,0,0,1,342.63,208h14.86a64,64,0,0,0,45.26-18.75L480,112" style="fill:white;stroke:white;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"/> <line x1="440" y1="72" x2="360" y2="152" style="fill:white;stroke:white;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"/> <path d="M200,368,100.28,468.28a40,40,0,0,1-56.56,0h0a40,40,0,0,1,0-56.56L128,328" style="fill:white;stroke:#0000;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px"/> </g> </svg>
                             </div>
                         </div>
                     </div>
@@ -294,15 +294,15 @@ v10H2z"/>
                         <svg class = "size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M440.6 273.4c4.7-4.5 7.4-10.8 7.4-17.4s-2.7-12.8-7.4-17.4l-176-168c-9.6-9.2-24.8-8.8-33.9 .8s-8.8 24.8 .8 33.9L364.1 232 24 232c-13.3 0-24 10.7-24 24s10.7 24 24 24l340.1 0L231.4 406.6c-9.6 9.2-9.9 24.3-.8 33.9s24.3 9.9 33.9 .8l176-168z"/></svg>
                             </a>
                         </div>
-                        <div class="w-[60%] flex flex-col gap-2 text-white max-lg:justify-center items-end">
-                            <span class = "text-[22px] max-lg:text-[18px] lg:text-nowrap">انبار ها و مراکز توزیع</span>
+                        <div class="w-[60%] flex flex-col gap-2 text-white max-lg:justify-center items-start">
+                            <span class = "text-[20px] max-lg:text-[18px] lg:text-nowrap">انبار ها و مراکز توزیع</span>
                             <span class = "text-[18px] max-lg:text-[15px] text-gray-400">ترازوهای بالت و باسکول</span>
                         </div>
                         
                         <div class="w-[20%] flex items-center justify-center">
     
                           <xml version="1.0" encoding="utf-8">
-    <svg class = "size-13 fill-white max-lg:size-10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class = "size-11 fill-white max-lg:size-10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M15.5777 3.38197L17.5777 4.43152C19.7294 5.56066 20.8052 6.12523 21.4026 7.13974C22 8.15425 22 9.41667 22 11.9415V12.0585C22 14.5833 22 15.8458 21.4026 16.8603C20.8052 17.8748 19.7294 18.4393 17.5777 19.5685L15.5777 20.618C13.8221 21.5393 12.9443 22 12 22C11.0557 22 10.1779 21.5393 8.42229 20.618L6.42229 19.5685C4.27063 18.4393 3.19479 17.8748 2.5974 16.8603C2 15.8458 2 14.5833 2 12.0585V11.9415C2 9.41667 2 8.15425 2.5974 7.13974C3.19479 6.12523 4.27063 5.56066 6.42229 4.43152L8.42229 3.38197C10.1779 2.46066 11.0557 2 12 2C12.9443 2 13.8221 2.46066 15.5777 3.38197Z" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"/>
     <path d="M21 7.5L17 9.5M12 12L3 7.5M12 12V21.5M12 12C12 12 14.7426 10.6287 16.5 9.75C16.6953 9.65237 17 9.5 17 9.5M17 9.5V13M17 9.5L7.5 4.5" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"/>
     </svg>
@@ -316,8 +316,8 @@ v10H2z"/>
                         <svg class = "size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M440.6 273.4c4.7-4.5 7.4-10.8 7.4-17.4s-2.7-12.8-7.4-17.4l-176-168c-9.6-9.2-24.8-8.8-33.9 .8s-8.8 24.8 .8 33.9L364.1 232 24 232c-13.3 0-24 10.7-24 24s10.7 24 24 24l340.1 0L231.4 406.6c-9.6 9.2-9.9 24.3-.8 33.9s24.3 9.9 33.9 .8l176-168z"/></svg>
                             </a>
                         </div>
-                            <div class="w-[60%] flex flex-col gap-2 text-white max-lg:justify-center items-end">
-                        <span class = "text-[22px] max-lg:text-[18px] lg:text-nowrap">کشاورزی و دامداری</span>
+                            <div class="w-[60%] flex flex-col gap-2 text-white max-lg:justify-center items-start">
+                        <span class = "text-[20px] max-lg:text-[18px] lg:text-nowrap">کشاورزی و دامداری</span>
                         <span class = "text-[18px] max-lg:text-[15px] text-gray-400">ترازوهای محصولا ت کشاورزی</span>
                     </div>
                             <div class="w-[20%] flex items-center justify-center">
@@ -325,7 +325,7 @@ v10H2z"/>
                               <xml version="1.0" encoding="utf-8">
 
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
-<svg class = "size-13 fill-white max-lg:size-10" version="1.0" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
+<svg class = "size-11 fill-white max-lg:size-10" version="1.0" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
 	 viewBox="0 0 64 64" enable-background="new 0 0 64 64" xml:space="preserve">
 <g>
 	<path  d="M34.929,7.629c-0.205-0.513-0.787-0.763-1.297-0.557c-0.513,0.203-0.764,0.784-0.562,1.297
@@ -364,13 +364,13 @@ v10H2z"/>
                         <svg class = "size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M440.6 273.4c4.7-4.5 7.4-10.8 7.4-17.4s-2.7-12.8-7.4-17.4l-176-168c-9.6-9.2-24.8-8.8-33.9 .8s-8.8 24.8 .8 33.9L364.1 232 24 232c-13.3 0-24 10.7-24 24s10.7 24 24 24l340.1 0L231.4 406.6c-9.6 9.2-9.9 24.3-.8 33.9s24.3 9.9 33.9 .8l176-168z"/></svg>
                             </a>
                         </div>
-                                  <div class="w-[60%] flex flex-col gap-2 text-white max-lg:justify-center items-end">
-                        <span class = "text-[22px] max-lg:text-[18px] lg:text-nowrap">حمل و نقل و لجستیک</span>
+                                  <div class="w-[60%] flex flex-col gap-2 text-white max-lg:justify-center items-start">
+                        <span class = "text-[20px] max-lg:text-[18px] lg:text-nowrap">حمل و نقل و لجستیک</span>
                         <span class = "text-[18px] max-lg:text-[15px] text-gray-400">باسکول و ترازوهای جاده ای</span>
                     </div>
                             <div class="w-[20%] flex items-center justify-center">
 <xml version="1.0" encoding="iso-8859-1">
-<svg class = "size-13 fill-white max-lg:size-10" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
+<svg class = "size-11 fill-white max-lg:size-10" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
 	 viewBox="0 0 512 512" xml:space="preserve">
 <g>
 	<g>
@@ -937,34 +937,31 @@ v10H2z"/>
                             <div class="w-[60%] grid grid-cols-3 gap-4 p-6 max-lg:grid-cols-1 max-lg:w-full max-lg:order-1 max-lg:p-3">
                                             <div class="w-full h-[135px]  rounded-[20px] bg-[url('{{asset('assets/img/2.png')}}')]  bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden">
                         <div class="w-full h-[110px] flex  down_hero1 rounded-[15px] gap-3 items-end justify-end text-nowrap px-3 max-lg:justify-between pb-5">
-        <span class = "text-white text-[18px] ">فروشگاها و سوپر مارکت ها</span>
+        <span class = "text-white text-[16px] ">فروشگاها و سوپر مارکت ها</span>
 
 <div class="w-[50px] h-[50px] rounded-full bg-black/40 flex items-center justify-center ml-">
-
-    <xml version="1.0" encoding="iso-8859-1">
-        <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-        <svg class = "size-7 fill-white" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
+    <svg class = "size-7 fill-white" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
         viewBox="0 0 442.548 442.548"
-	 xml:space="preserve">
-     <g>
-         <path d="M415.264,168.488L382.837,48.455c-0.996-3.667-2.532-7.13-4.381-10.391c2.745-3.927,4.381-8.685,4.381-13.839
-         C382.837,10.843,371.985,0,358.612,0H81.106c-13.38,0-24.219,10.848-24.219,24.225c0,6.695,2.708,12.752,7.107,17.141
-         c-1.806,3.198-3.299,6.604-4.272,10.197L27.299,171.596c-4.389,16.251,1.987,29.967,14.479,33.234v237.717h361.037V200.933
-		C413.891,196.735,419.39,183.796,415.264,168.488z M311.258,68.569l27.398,101.416c0.421,1.579,1.051,3.092,1.652,4.61
-		c-12.236,20.033-30.014,28.733-49.385,23.915c-17.005-4.219-28.87-17.269-29.127-26.525V73.243c0-1.598-0.241-3.139-0.477-4.673
-		H311.258z M103.908,173.098l28.234-104.529h47.541c-0.241,1.535-0.476,3.075-0.476,4.673V173.84l-0.061-0.03
-		c-11.304,21.382-28.776,30.925-47.913,26.17c-15.863-3.934-26.922-16.183-26.922-24.706h-1.193
-		C103.371,174.54,103.705,173.845,103.908,173.098z M300.752,417.874H105.97v-77.91h34.955c3.35-7.561,10.891-12.849,19.699-12.849
-		c8.794,0,16.345,5.288,19.689,12.849h71.141c1-10.977,10.128-19.601,21.367-19.601c11.229,0,20.361,8.624,21.356,19.601h6.578
-		v77.91H300.752z M146.076,311.915c0-8.384,6.807-15.188,15.195-15.188s15.189,6.805,15.189,15.188c0,8.396-6.801,15.2-15.189,15.2
-		S146.076,320.311,146.076,311.915z M258.272,305.163c0-8.384,6.802-15.191,15.189-15.191c8.39,0,15.192,6.808,15.192,15.191
-		c0,8.393-6.803,15.2-15.192,15.2C265.074,320.363,258.272,313.556,258.272,305.163z M384.119,423.85h-23.893V266.213H85.977V423.85
-		h-25.5V205.851l5.489,0.106c12.99,0.263,26.539-9.498,33.877-23.064c4.192,10.142,15.936,19.68,29.899,23.145
-		c2.726,0.675,6.534,1.337,11,1.337c11.003,0,25.98-4.047,38.511-21.787c0.236,16.906,14.052,24.52,31.12,24.52h20.256
-		c14.72,0,26.972-10.235,30.244-23.953c6.029,8.292,16.558,15.436,28.558,18.408c2.917,0.727,7.004,1.434,11.781,1.434
-		c12.088,0,28.635-4.578,42.273-24.818c7.483,12.832,20.562,21.91,33.108,21.665l7.526-0.146V423.85z"/>
-    </g>
-</svg>
+	    xml:space="preserve">
+        <g>
+            <path d="M415.264,168.488L382.837,48.455c-0.996-3.667-2.532-7.13-4.381-10.391c2.745-3.927,4.381-8.685,4.381-13.839
+            C382.837,10.843,371.985,0,358.612,0H81.106c-13.38,0-24.219,10.848-24.219,24.225c0,6.695,2.708,12.752,7.107,17.141
+            c-1.806,3.198-3.299,6.604-4.272,10.197L27.299,171.596c-4.389,16.251,1.987,29.967,14.479,33.234v237.717h361.037V200.933
+		    C413.891,196.735,419.39,183.796,415.264,168.488z M311.258,68.569l27.398,101.416c0.421,1.579,1.051,3.092,1.652,4.61
+		    c-12.236,20.033-30.014,28.733-49.385,23.915c-17.005-4.219-28.87-17.269-29.127-26.525V73.243c0-1.598-0.241-3.139-0.477-4.673
+		    H311.258z M103.908,173.098l28.234-104.529h47.541c-0.241,1.535-0.476,3.075-0.476,4.673V173.84l-0.061-0.03
+		    c-11.304,21.382-28.776,30.925-47.913,26.17c-15.863-3.934-26.922-16.183-26.922-24.706h-1.193
+		    C103.371,174.54,103.705,173.845,103.908,173.098z M300.752,417.874H105.97v-77.91h34.955c3.35-7.561,10.891-12.849,19.699-12.849
+		    c8.794,0,16.345,5.288,19.689,12.849h71.141c1-10.977,10.128-19.601,21.367-19.601c11.229,0,20.361,8.624,21.356,19.601h6.578
+		    v77.91H300.752z M146.076,311.915c0-8.384,6.807-15.188,15.195-15.188s15.189,6.805,15.189,15.188c0,8.396-6.801,15.2-15.189,15.2
+		    S146.076,320.311,146.076,311.915z M258.272,305.163c0-8.384,6.802-15.191,15.189-15.191c8.39,0,15.192,6.808,15.192,15.191
+		    c0,8.393-6.803,15.2-15.192,15.2C265.074,320.363,258.272,313.556,258.272,305.163z M384.119,423.85h-23.893V266.213H85.977V423.85
+		    h-25.5V205.851l5.489,0.106c12.99,0.263,26.539-9.498,33.877-23.064c4.192,10.142,15.936,19.68,29.899,23.145
+		    c2.726,0.675,6.534,1.337,11,1.337c11.003,0,25.98-4.047,38.511-21.787c0.236,16.906,14.052,24.52,31.12,24.52h20.256
+		    c14.72,0,26.972-10.235,30.244-23.953c6.029,8.292,16.558,15.436,28.558,18.408c2.917,0.727,7.004,1.434,11.781,1.434
+		    c12.088,0,28.635-4.578,42.273-24.818c7.483,12.832,20.562,21.91,33.108,21.665l7.526-0.146V423.85z"/>
+        </g>
+    </svg>
 </div>
         
 
@@ -973,7 +970,7 @@ v10H2z"/>
                                             <div class="w-full h-[135px]  rounded-[20px] bg-[url('{{asset('assets/img/5.png')}}')]  bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden">
                                                 
                                                 <div class="w-full h-[110px] flex  down_hero1 rounded-[15px] gap-3 justify-end items-end text-nowrap px-3 max-lg:justify-between pb-5">
-                            <span class = "text-white text-[18px] ">صنایع غذایی و پروتیینی</span>
+                            <span class = "text-white text-[16px] ">صنایع غذایی و پروتیینی</span>
 <div class="w-[50px] h-[50px] rounded-full bg-black/40 flex items-center justify-center ml-">
 
          <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
@@ -986,7 +983,7 @@ v10H2z"/>
                     </div>
                                             <div class="w-full h-[135px]  rounded-[20px] bg-[url('{{asset('assets/img/1.png')}}')]  bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden">
                         <div class="w-full h-[110px] flex  down_hero1 rounded-[15px] gap-3 items-end justify-end text-nowrap px-3 max-lg:justify-between pb-5">
-        <span class = "text-white text-[18px] ">انبارها و مراکز توضیع</span>
+        <span class = "text-white text-[16px] ">انبارها و مراکز توضیع</span>
 
 <div class="w-[50px] h-[50px] rounded-full bg-black/40 flex items-center justify-center ml-">
 
@@ -1002,7 +999,7 @@ v10H2z"/>
                     </div>
                                             <div class="w-full h-[135px]  rounded-[20px] bg-[url('{{asset('assets/img/3.png')}}')]  bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden">
                         <div class="w-full h-[110px] flex  down_hero1 rounded-[15px] gap-3 justify-end items-end text-nowrap px-3 max-lg:justify-between pb-5">
-        <span class = "text-white text-[18px] ">کشاورزی و دامداری</span>
+        <span class = "text-white text-[16px] ">کشاورزی و دامداری</span>
 
 <div class="w-[50px] h-[50px] rounded-full bg-black/40 flex items-center justify-center ml-">
 
@@ -1043,7 +1040,7 @@ v10H2z"/>
                     </div>
                                             <div class="w-full h-[135px]  rounded-[20px] bg-[url('{{asset('assets/img/8.jpg')}}')]  bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden">
                         <div class="w-full h-[110px] flex justify-end  down_hero1 rounded-[15px] gap-3 items-end text-nowrap px-3 max-lg:justify-between pb-5">
-        <span class = "text-white text-[18px] ">حمل و نقل لجستیک</span>
+        <span class = "text-white text-[16px] ">حمل و نقل لجستیک</span>
 
 <div class="w-[50px] h-[50px] rounded-full bg-black/40 flex items-center justify-center ml-">
 
@@ -1092,7 +1089,7 @@ v10H2z"/>
                     </div>
                                             <div class="w-full h-[135px]  rounded-[20px] bg-[url('{{asset('assets/img/6.jpg')}}')]  bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden ">
                         <div class="w-full h-[110px] flex justify-end down_hero1 rounded-[15px] gap-3 items-end text-nowrap px-3 max-lg:justify-between pb-5">
-        <span class = "text-white text-[18px] ">کارخانه و صنایع</span>
+        <span class = "text-white text-[16px] ">کارخانه و صنایع</span>
 
 <div class="w-[50px] h-[50px] rounded-full bg-black/40 flex items-center justify-center ml-">
 
