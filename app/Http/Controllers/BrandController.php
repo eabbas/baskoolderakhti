@@ -3,12 +3,29 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\product;
+use App\Models\category;
+use App\Models\attribute;
+use App\Models\user;
+use App\Models\product_category;
+use App\Models\product_media;
+use App\Models\product_attribute;
+use App\Models\package;
+use App\Models\headerSetting;
+use App\Models\attribute_package;
+use App\Models\package_media;
 use App\Models\brand;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Auth;
+use App\classes\homeSetting;
 
 class BrandController extends Controller
 {
     public function create(){
-        return view('brand.create');
+        $setting=homeSetting::document();
+
+        return view('admin.brand.create',['setting' => $setting]);
         dd('create');
     }
     public function store(Request $request){
@@ -17,13 +34,14 @@ class BrandController extends Controller
         $validate=$request->validate(
         [
             'title'=>['required'],
-            // 'slug'=>['required'],
         ],[
             'title.required'=>'فیلد مورد نظر را پر کنید',
-            // 'slug.required'=>'فیلد مورد نظر را پر کنید',
         ]);
-        $fullName=$request->logo_path->getClientOriginalName();
-        $path=$request->file("logo_path")->storeAs("brand_medias",$fullName,"public");
+        $path=null;
+        if(isset($request->logo_path) && $request->logo_path!=null){
+            $fullName=Str::uuid().$request->logo_path->getClientOriginalName();
+            $path=$request->file("logo_path")->storeAs("brand_medias",$fullName,"public");
+        }
         $created_brand=brand::create([
             'title'=>$validate['title'],
             'logo_path'=>$path,
@@ -37,15 +55,18 @@ class BrandController extends Controller
     }
     public function list(){
         $brands=brand::all();
-        return view('brand.list',['brands'=>$brands]);
+        $setting=homeSetting::document();
+        return view('admin.brand.list',['brands'=>$brands , 'setting' => $setting]);
         dd('list');
     }
     public function single(brand $brand){
-        return view('brand.single',['brand'=>$brand]);
+        $setting=homeSetting::document();
+        return view('admin.brand.single',['brand'=>$brand ,'setting' => $setting]);
         dd('single');
     }
     public function edit(brand $brand){
-        return view('brand.edit',['brand'=>$brand]);
+        $setting=homeSetting::document();
+        return view('admin.brand.edit',['brand'=>$brand ,'setting' => $setting]);
         dd('edit');
     }
     public function update(Request $request, brand $brand){
@@ -53,14 +74,19 @@ class BrandController extends Controller
         $validate=$request->validate(
         [
             'title'=>['required'],
-            'slug'=>['required'],
         ],[
             'title.required'=>'فیلد مورد نظر را پر کنید',
-            'slug.required'=>'فیلد مورد نظر را پر کنید',
         ]);
+        if(isset($request->logo_path)){
+            $fullName=Str::uuid().$request->logo_path->getClientOriginalName();
+            $path=$request->file("logo_path")->storeAs("brand_medias",$fullName,"public");
+            if($brand->logo_path!=null){
+                Storage::disk('public')->delete($brand->logo_path);
+            }
+            $brand->logo_path=$path;
+        }
         $brand->title=$validate['title'];
-        $brand->logo_path=$request['logo_path'];
-        $brand->slug=$validate['slug'];
+        $brand->slug=$request['slug'];
         $brand->description=$request['description'];
         $brand->show_in_home=$request['show_in_home'];
         $brand->is_active=$request['is_active'];
@@ -69,8 +95,42 @@ class BrandController extends Controller
         dd('update');
     }
     public function delete(brand $brand){
+        if($brand->logo_path!=null){
+            Storage::disk('public')->delete($brand->logo_path);
+        }
+        foreach ($brand->products as $product) {
+            $product->brand_id=null;
+            $product->save();
+        }
         $brand->delete();
         return to_route('brand.list');
         dd('delete');
+    }
+    public function uploadImage(Request $request){
+        $request->validate([
+            'files' => 'required|array',
+            'files.*' => 'required|image|max:2048',
+        ]);
+
+        $uploadedFiles = [];
+
+        foreach ($request->file('files') as $file) {
+            $path = $file->store(
+                'articles',
+                'public'
+            );
+
+            $uploadedFiles[] = [
+                'name' => $file->getClientOriginalName(),
+                'url' => asset('storage/' . $path),
+            ];
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'files' => $uploadedFiles,
+            ],
+        ]);
     }
 }

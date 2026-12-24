@@ -3,29 +3,13 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Log;
-use App\Models\attribute;
-use App\Models\attribute_package;
-use App\Models\brand;
-use App\Models\category;
-use App\Models\package_attribute;
-use App\Models\package_media;
-use App\Models\package;
-use App\Models\permision;
-use App\Models\product_attribute;
-use App\Models\product_category;
-use App\Models\product_media;
-use App\Models\product;
-use App\Models\role;
-use App\Models\role_permision;
-use App\Models\address;
-use App\Models\role_user;
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
+    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
     /**
@@ -35,10 +19,9 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
-        'family',
-        'phoneNumber',
         'email',
         'password',
+        'nationalCode',
     ];
 
     /**
@@ -64,26 +47,42 @@ class User extends Authenticatable
         ];
     }
 
-    public function roles(){
-        return $this->belongsToMany(role::class,'role_users');
+    public function roles()
+    {
+        return $this->belongsToMany(role::class, 'role_users');
     }
     public function hasAccess($permission){
         foreach ($this->roles as $role) {
-            if ($role->permisions()->whereIn('ea_title', (array) $permission)->exists()) {
+            if ($role->permisions()->whereIn('en_title', (array) $permission)->exists()) {
                 return true;
             }
         }
         return false;
     }
+    public function hasRoles($role)
+    {
+        return $this->roles()->whereIn('en_title', $role)->exists();
+    }
 
     public function carts(){
-        return $this->hasMany(cart::class,'user_id');
+        return $this->hasMany(carts::class);
     }
-    public function orders(){
-        return $this->hasMany(order::class,'user_id');
+
+    public function contactUs()
+    {
+        return $this->hasMany(contactUs::class);
     }
-    public function address(){
+
+    public function orders()
+    {
+        return $this->hasMany(orders::class);
+    }
+
+    public function addresses()
+    {
         return $this->hasMany(address::class);
     }
-    
+    public function favoriteProducts(){
+        return $this->belongsToMany(product::class,'favorite_products','user_id','product_id');
+    }
 }

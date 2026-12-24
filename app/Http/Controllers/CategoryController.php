@@ -2,575 +2,332 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\product;
-use App\Models\category;
+use App\classes\homeSetting;
 use App\Models\attribute;
-use App\Models\user;
-use App\Models\product_category;
-use App\Models\product_media;
-use App\Models\product_attribute;
-use App\Models\package;
-use App\Models\attribute_package;
-use App\Models\package_media;
-use App\Models\brand;
-use Illuminate\Support\Str;
+use App\Models\category;
+use App\Models\package_attribute;
+use App\Models\product;
+use App\Models\product_attributes;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use DB;
+use Log;
 
 class CategoryController extends Controller
 {
-    public function create(){
-        $categories = $this->recursiveCategory1('create');
-        return view('category.create',['categories'=>$categories]);
-        dd("create");
-    }
-    public function store(Request $request){
-        // dd($request->all());
-        $validation=$request->validate([
-            'title'=>['required','max:255'],
-            // 'description'=>['required','max:255'],
-            // 'summary'=>['required','max:255'],
-        ],[
-            'title.required'=>" فیلد مورد نظر خالی است ",
-            'title.max'=>" حداکثر کاراکتر 255 میباشد ",
-            // 'description.required'=>" فیلد مورد نظر خالی است ",
-            // 'description.max'=>" حداکثر کاراکتر 255 میباشد ",
-            // 'summary.required'=>" فیلد مورد نظر خالی است ",
-            // 'summary.max'=>" حداکثر کاراکتر 255 میباشد ",
+    public function create()
+    {
+        $categories = category::whereNot('title', 'بدون دسته بندی')->get();
+        $setting = homeSetting::document();
+        return view('admin.category.create', [
+            'categories' => $categories,
+            'setting' => $setting
         ]);
-        if(isset($request['show_in_home'])){
-            $show_in_home=$request['show_in_home'];
-            }else{
-            $show_in_home=0;
+    }
+
+    public function store(Request $request)
+    {
+        $this->normalizeParent($request);
+        $this->normalizeAttributes($request);
+        $data = $request->validate($this->rules(), $this->messages());
+        // array_unshift($data['attributes'], ['id' => null, 'key' => 'رنگ']);
+
+        array_unshift(
+            $data['attributes'],
+            ['id' => null, 'key' => 'رنگ']
+        );
+
+        $imgPath = null;
+        if ($request->hasFile('image')) {
+            $name = $request->file('image')->getClientOriginalName();
+            $fullName = time() . '_' . $name;
+            $imgPath = $request->file('image')->storeAs('categoryImgs', $fullName, 'public');
         }
-        if(isset($request['is_active'])){
-            $is_active=$request['is_active'];
-            }else{
-            $is_active=0;
-        }
-        $parent_id=0;
-        if(isset($request->parent_id)){
-            $parent_id=$request->parent_id;
-        }
-        $created_category=category::create([
-            'title'=>$validation['title'],
-            'description'=>$request['description'],
-            'summary'=>$request['summary'],
-            'show_in_home'=>$show_in_home,
-            'is_active'=>$is_active,
-            'image_path'=>$request['image_path'],
-            'slug'=>$request['slug'],
-            'parent_id'=>$parent_id,
+
+        $category = category::create([
+            'title' => $data['title'],
+            'description' => $data['description'] ?? null,
+            'parent_id' => $data['parent_id'] ?? 0,  // ۰ = بدون والد (مثل قبل)
+            'image' => $imgPath,
+            'show_in_home' => $request->show_in_home ?? 0,
         ]);
-        
-        if(isset($request['attributes'])){
-            foreach ($request['attributes'] as $attribute) {
-                $permision=true;
-                if($attribute==null){
-                    $permision=false;
-                }
-                if($permision){
-                    $attribute=attribute::create([
-                        "title"=>$attribute,
-                        "category_id"=>$created_category->id,
-                    ]);
-                }
-            }
-        }
-        if(isset($request->image_path)){
-            $fullName=Str::uuid().$request->image_path->getClientOriginalName();
-            $format=$request->image_path->getClientOriginalExtension();
-            $request->image_path->storeAs("category_medias","$fullName","public");
-            $created_category->image_path=$fullName;
-            $created_category->save();
-        }
-        // dd($created_category);
 
+        $this->syncAttributes($category, $data['attributes'] ?? []);
 
-
-
-
-
-        
-        // if(!isset($request->parent_id)){
-        //     $created_category=category::create([
-        //         'title'=>$validation['title'],
-        //         'description'=>$validation['description'],
-        //         'summary'=>$validation['summary'],
-        //         'show_in_home'=>$show_in_home,
-        //         'is_active'=>$is_active,
-        //         'image_path'=>$request['image_path'],
-        //         'slug'=>$request['slug'],
-        //         'parent_id'=>0,
-        //     ]);
-            
-        //     if(isset($request['attributes'])){
-        //         foreach ($request['attributes'] as $attribute) {
-        //             $permision=true;
-        //             if($attribute==null){
-        //                 $permision=false;
-        //             }
-        //             if($permision){
-        //                 $attribute=attribute::create([
-        //                     "title"=>$attribute,
-        //                     "category_id"=>$created_category->id,
-        //                 ]);
-        //             }
-        //         }
-        //     }
-        //     if(isset($request->image_path)){
-        //         $fullName=Str::uuid().$request->image_path->getClientOriginalName();
-        //         $format=$request->image_path->getClientOriginalExtension();
-        //         $request->image_path->storeAs("category_medias","$fullName","public");
-        //         $created_category->image_path=$fullName;
-        //         $created_category->save();
-        //     }
-        // }else{
-        //     foreach ($request->parent_id as $parent_id) {
-        //         $created_category=category::create([
-        //             'title'=>$validation['title'],
-        //             'description'=>$validation['description'],
-        //             'summary'=>$validation['summary'],
-        //             'show_in_home'=>$show_in_home,
-        //             'is_active'=>$is_active,
-        //             'image_path'=>1,
-        //             'slug'=>$request['slug'],
-        //             'parent_id'=>$parent_id,
-        //         ]);    
-
-        //         if(isset($request['attributes'])){
-        //             foreach ($request['attributes'] as $attribute) {
-        //                 $permision=true;
-        //                 if($attribute==null){
-        //                     $permision=false;
-        //                 }
-        //                 if($permision){
-        //                     $attribute=attribute::create([
-        //                         "title"=>$attribute,
-        //                         "category_id"=>$created_category->id,
-        //                     ]);
-        //                 }
-
-        //             }
-        //         }
-        //         if(isset($request->image_path)){
-        //             $fullName=Str::uuid().$request->image_path->getClientOriginalName();
-        //             $format=$request->image_path->getClientOriginalExtension();
-        //             $request->image_path->storeAs("category_medias","$fullName","public");
-        //             $created_category->image_path=$fullName;
-        //             $created_category->save();
-        //         }
-        //     }
-        // }
-
-
-        return to_route('category.list');
-        dd("store");
+        return redirect()
+            ->back()
+            ->with('message', 'دسته «' . $category->title . '» با موفقیت ایجاد شد.');
     }
-    public function list(){
-        $categories=category::all();
-        return view('category.list',['categories'=>$categories]);
-        dd("list");
-    }
-    public function single(category $category){
-        if($category->id!=1){
-            $category->attributes;
-            $subCategories=$this->recursive1($category);
-            return view('category.single',['category'=>$category , 'subCategories'=>$subCategories]);
-        }
-            return view('category.single',['category'=>$category]);
-        dd("single");
-    }
-    public function edit(category $category){
-        if($category->id!=1){
-            $categoriessss = $this->recursiveCategory1('edit' , $category);
-            $category->attributes;
-            return view('category.edit',['category'=>$category  , 'categoriessss'=>$categoriessss]);
-        }
-        return view('category.edit',['category'=>$category]);
 
-        dd("edit");
+    public function bulkDelete(Request $request)
+    {
+        $ids = $request->validate([
+            'ids' => 'required|array',
+            'ids.*' => 'exists:categories,id',
+        ])['ids'];
+
+        category::whereIn('id', $ids)->delete();
+        return back()->with('message', 'دسته‌بندی‌های انتخاب‌شده حذف شدند.');
     }
-    public function update(Request $request,category $category){
-        // dd($request->all());
-        $validation=$request->validate([
-            'title'=>['required','max:255'],
-            // 'description'=>['required','max:255'],
-            // 'summary'=>['required','max:255'],
-        ],[
-            'title.required'=>" فیلد مورد نظر خالی است ",
-            'title.max'=>" حداکثر کاراکتر 255 میباشد ",
-            // 'description.required'=>" فیلد مورد نظر خالی است ",
-            // 'description.max'=>" حداکثر کاراکتر 255 میباشد ",
-            // 'summary.required'=>" فیلد مورد نظر خالی است ",
-            // 'summary.max'=>" حداکثر کاراکتر 255 میباشد ",
+
+    public function adminIndex()
+    {
+        $cats = category::all();
+        $setting = homeSetting::document();
+        return view('admin.category.index', [
+            'categories' => $cats,
+            'setting' => $setting
         ]);
-        if(isset($request->image_path)){
-            storage::disk('public')->delete("category_medias/".$category->image_path);
-            $fullName=Str::uuid().$request->image_path->getClientOriginalName();
-            $format=$request->image_path->getClientOriginalExtension();
-            $request->image_path->storeAs("category_medias","$fullName","public");
-            $category->image_path=$fullName;
-            $category->save();
-        }
-        $category->title=$validation['title'];
-        $category->description=$request['description'];
-        $category->summary=$request['summary'];
-        if(isset($request['show_in_home'])){
-            $category->show_in_home=$request->show_in_home;
-            }else{
-            $category->show_in_home=0;
-        }
-        if(isset($request['is_active'])){
-            $category->is_active=$request->is_active;
-            }else{
-            $category->is_active=0;
-        }
-        $category->slug=$request->slug;
-        if(isset($request->parent_id)){
-            if($request->parent_id==$category->id){
-                $category->parent_id=0;
-            }else{
-                $category->parent_id=$request->parent_id;
-            }
-        }
-        $category->save();
-        
-
-        if(isset($request['subCategories'])){
-            foreach ($request['subCategories'] as $subCategory) {
-                // $subCategoryFullName=null;
-                // $permision=true;
-                // if($subCategory["title"]==null){
-                //     $permision=false;
-                // }
-                // if($permision){
-                //     if(isset($subCategory['image'])){
-                //         $subCategoryFullName=Str::uuid().$subCategory['image']->getClientOriginalName();
-                //         $subCategory['image']->storeAs("category_images","$subCategoryFullName","public");
-                    // }
-                    if(isset($subCategory['show_in_home'])){
-                        $show_in_home=$subCategory->show_in_home;
-                    }else{
-                        $show_in_home=0;
-                    }
-                    if(isset($subCategory['is_active'])){
-                        $is_active=$subCategory->is_active;
-                    }else{
-                        $is_active=0;
-                    }
-                    Category::create([
-                        "title"=>$subCategory["title"],
-                        "description"=>$subCategory["description"],
-                        "summary"=>$subCategory["summary"],
-                        "show_in_home"=>$show_in_home,
-                        "is_active"=>$is_active,
-                        "parent_id"=>$category->id,
-                    ]);
-                // }
-            }
-        }
-        if(isset($request['attributes'])){
-            foreach ($request['attributes'] as $attribute) {
-                $permision=true;
-                if($attribute==null){
-                    $permision=false;
-                }
-                if($permision){
-                    $attribute=attribute::create([
-                        "title"=>$attribute,
-                        "category_id"=>$category->id,
-                    ]);
-                }
-            }
-        }
-        if(isset($request['deletedattributes'])){
-            foreach ($request['deletedattributes'] as $attribute) {
-                attribute::find($attribute)->delete();
-            }
-        }
-        if(isset($request['editedAttributes'])){
-            foreach ($request['editedAttributes'] as $id => $title) {
-                if($title==null){
-                    attribute::find($id)->delete();
-                }else{
-                    $attribute=attribute::find($id);
-                    $attribute->title=$title;
-                    $attribute->save();
-                }
-            }
-        }
-        if(isset($request->deletedSubCategories)){
-            foreach ($request->deletedSubCategories as $subCategory) {
-                // dd($subCategory);
-                $this->delete(Category::find($subCategory));
-            }
-        }
-
-        return to_route('category.list');
-        dd("update");
-    }
-    public function delete(category $category){
-        
-        
-        
-        
-
-        foreach ($category->children as $subCategory) {
-
-            foreach ($subCategory->products as $product) {
-
-                foreach ($product->packages as $package) {
-
-                    foreach ($package->attributes as $attribute) {
-
-                        $attribute->pivot->delete();
-
-                    }
-
-                }
-
-                foreach ($product->attributes as $attribute) {
-
-                    $attribute->pivot->delete();
-
-                }
-
-                $product->categories[0]->pivot->category_id=1;
-                $product->categories[0]->pivot->save();
-
-            }
-
-            foreach ($subCategory->attributes as $attribute) {
-
-                $attribute->delete();
-
-            }
-            $subCategory->parent_id=0;
-            $subCategory->save();
-
-        }
-
-        foreach ($category->products as $product) {
-
-            foreach ($product->packages as $package) {
-
-                foreach ($package->attributes as $attribute) {
-
-                    $attribute->pivot->delete();
-
-                }
-
-            }
-
-            foreach ($product->attributes as $attribute) {
-
-                $attribute->pivot->delete();
-
-            }
-
-            $product->categories[0]->pivot->category_id=1;
-            $product->categories[0]->pivot->save();
-
-        }
-        foreach ($category->attributes as $attribute) {
-
-            $attribute->delete();
-
-        }
-
-        Storage::disk('public')->delete("category_medias/".$category->image_path);
-        $category->delete();
-
-        return to_route('category.list');
-        dd("delete");
     }
 
-
-    public function recursiveCategory1($state ,$category=null){
-        $cats=category::where('parent_id',0)->with('children')->get();
-        // dd($cats);
-        if($state=='create'){
-            $result=$this->recursiveCategory2($cats->all());
-        }else{
-            // $result=$this->recursiveCategory3($cats->all() ,$category);
-            $result=$this->recursiveCategory4($cats->all() ,$category);
-        }
-        return $result;
-    }  
-    public function recursiveCategory2($categories , $category=null){
-        $result="<ul class='pr-5'>";
-        if(!is_array($categories)){
-            if($categories->is_active==1){
-                if($categories->parent_id==0){
-                    $result.="<li class='flex items-center text-center gap-1 -mr-3 text-red-300'><input type='radio' name='parent_id' value='$categories->id'>$categories->title</li>";
-                }else{
-                    if($categories->id!=1){
-                        $result.="<li class='flex items-center text-center gap-1 mr-5 text-blue-300'><input type='radio' name='parent_id' value='$categories->id'>$categories->title</li>";
-                    }
-                }
-                if($categories["children"]){
-                    // dd($categories["children"]);
-                    foreach ($categories["children"]->all() as $children) {
-                        if($children->is_active==1){
-
-                            $result.= "<ul class='pr-5'>";
-                            $result.="<li class='flex items-center text-center gap-1 mr-5'><input type='radio' name='parent_id' value='$children->id'>$children->title</li>";
-                            $result.= "</ul>";
-                            if($children["children"]){
-                                $result.=$this->recursiveCategory2($children['children']->all());
-                            }
-                        }
-                    }
-                }
-            }else{
-                $result='';
+    public function showChildren($param)
+    {
+        $text = '<ul class="mr-5">';
+        foreach ($param as $child) {
+            $text .= '<li class="list-decimal list-inside"><span class="text-sm text-slate-500">' . $child['title'] . '</span></li>';
+            if (count($child['children']) > 0) {
+                $text .= $this->showChildren($child['children']);
             }
-            return $result;
         }
-        foreach ($categories as $category) {
-            // $result.='<ul>';
-            $result.=$this->recursiveCategory2($category);
-            $result.='</ul>';
-        }
-        $result.='</ul>';
-        return $result;
-    }
-    public function recursiveCategory4($categories , $currentCategory){
-        $result="<ul class='pr-5'>";
-        // dd($categories);
-        if(!is_array($categories)){
-            if($categories->is_active==1){
-                if($categories->parent_id==0){
-                    if($categories->id==$currentCategory->parent_id){
-                        $result.="<li class='flex items-center text-center gap-1 -mr-3 text-red-300'><input type='radio' checked name='parent_id' value='$categories->id'>$categories->title</li>";
-                    }else{
-                        $result.="<li class='flex items-center text-center gap-1 -mr-3 text-red-300'><input type='radio' name='parent_id' value='$categories->id'>$categories->title</li>";
-                    }
-                }else{
-                    if($categories->id!=1){
-                        if($categories->id==$currentCategory->parent_id){
-                            $result.="<li class='flex items-center text-center gap-1 mr-5 text-blue-300'><input type='radio' checked name='parent_id' value='$categories->id'>$categories->title</li>";
-                        }else{
-                            $result.="<li class='flex items-center text-center gap-1 mr-5 text-blue-300'><input type='radio' name='parent_id' value='$categories->id'>$categories->title</li>";
-                        }
-                    }
-                }
-                if($categories["children"]){
-                    // dd($categories["children"]);
-                    foreach ($categories["children"]->all() as $children) {
-                        if($children->is_active==1){
-                            $result.= "<ul class='pr-5'>";
-                            if($children->id==$currentCategory->parent_id){
-                                $result.="<li class='flex items-center text-center gap-1 mr-5'><input type='radio' checked name='parent_id' value='$children->id'>$children->title</li>";
-                            }else{
-                                $result.="<li class='flex items-center text-center gap-1 mr-5'><input type='radio' name='parent_id' value='$children->id'>$children->title</li>";
-                            }
-                            $result.= "</ul>";
-                            if($children["children"]){
-                                $result.=$this->recursiveCategory4($children['children']->all(),$currentCategory);
-                            }
-                        }
-                    }
-                }
-            }else{
-                $result='';
-            }
-            return $result;
-        }
-        foreach ($categories as $category) {
-            // $result.='<ul>';
-            $result.=$this->recursiveCategory4($category,$currentCategory);
-            $result.='</ul>';
-        }
-        $result.='</ul>';
-        return $result;
-    }
-    public function recursiveCategory3($categories , $category=null){
-        $result="<ul class='pr-5'>";
-        if(!is_array($categories)){
-            if($categories->is_active==1){
-                if($categories->parent_id==0){
-                    if($category->parent_id!=$categories->parent_id){
-                        $result.="<li class='flex items-center text-center gap-1 -mr-3 text-red-300'><input type='radio' name='parent_id' value='$categories->id'>$categories->title</li>";
-                    }else{
-                        $result.="<li class='flex items-center text-center gap-1 -mr-3 text-red-300'><input type='radio' checked name='parent_id' value='$categories->id'>$categories->title</li>";
-                    }
-                }else{
-                    if($categories->id!=1){
-                    if($category->parent_id!=$categories->parent_id){
-                        $result.="<li class='flex items-center text-center gap-1 mr-5 text-blue-300'><input type='radio' name='parent_id' value='$categories->id'>$categories->title</li>";
-                    }else{
-                        $result.="<li class='flex items-center text-center gap-1 mr-5 text-blue-300'><input type='radio' checked name='parent_id' value='$categories->id'>$categories->title</li>";
-                    }
-    
-                    }
-                }
-                if($categories["children"]){
-                    // dd($categories["children"]);
-                    foreach ($categories["children"]->all() as $children) {
-                        if($children->is_active==1){
-                            $result.= "<ul class='pr-5'>";
-                            if($category->parent_id!=$categories->parent_id){
-                                $result.="<li class='flex items-center text-center gap-1 mr-5'><input type='radio' name='parent_id' value='$children->id'>$children->title</li>";
-        
-                            }else{
-                                $result.="<li class='flex items-center text-center gap-1 mr-5'><input type='radio' checked name='parent_id' value='$children->id'>$children->title</li>";
-                            }
-                            $result.= "</ul>";
-                            if($children["children"]){
-                                $result.=$this->recursiveCategory3($children['children']->all());
-                            }
-                        }
-                    }
-                }
-            }else{
-                $result='';
-            }
-            return $result;
-        }
-        foreach ($categories as $category) {
-            // $result.='<ul>';
-            $result.=$this->recursiveCategory3($category);
-            $result.='</ul>';
-        }
-        $result.='</ul>';
-        return $result;
-    }
-    public function recursive1($category){
-        return $this->recursive2($category->children->all());
-    }
-    public function recursive2($categories){
-        $result="<ul class='pr-5'>";
-        if(!is_array($categories)){
-            if($categories->parent_id==0){
-                $result.="<li class='flex items-center text-center gap-1 -mr-3'>$categories->title</li>";
-            }else{
-                if($categories->id!=1){
-                    $result.="<li class='flex items-center text-center gap-1 mr-5'>$categories->title</li>";
-                }
-            }
-            if($categories["children"]){
-                // dd($categories["children"]);
-                foreach ($categories["children"]->all() as $children) {
-                    $result.= "<ul class='pr-5'>";
-                    $result.="<li class='flex items-center text-center gap-1 mr-5'>$children->title</li>";
-                    $result.= "</ul>";
-                    if($children["children"]){
-                        $result.=$this->recursive2($children['children']->all());
-                    }
-                }
-            }
-
-            return $result;
-        }
-        foreach ($categories as $category) {
-            // $result.='<ul>';
-            $result.=$this->recursive2($category);
-            $result.='</ul>';
-        }
-        $result.='</ul>';
-        return $result;
+        $text .= '</ul>';
+        return $text;
     }
 
+    public function adminShow(Request $request)
+    {
+        $category = category::with(['parent', 'children', 'attributes'])->findOrFail($request->id);
+        return response()->json([
+            'title' => $category->title,
+            'description' => $category->description,
+            'show_in_home' => $category->show_in_home,
+            'image' => $category->image ? asset('storage/' . $category->image) : null,
+            'parent' => $category->parent ? ['title' => $category->parent->title] : null,
+            'subCats' => $category->children->map(
+                fn($c) => '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs bg-amber-50 text-amber-700 border border-amber-100">'
+                    . e($c->title) . '</span>'
+            )->implode(''),
+            'attributes' => $category->attributes->pluck('key'),  // ← key
+        ]);
+    }
+
+    public function edit(Request $request)
+    {
+        $cat = category::findOrFail($request->id);
+
+        return response()->json([
+            'cat' => $cat,
+            'attributes' => $cat
+                ->attributes()
+                ->where('key', '!=', 'رنگ')
+                ->get(['id', 'key']),
+            'cats' => category::where('id', '!=', $cat->id)->get(['id', 'title']),
+        ]);
+    }
+
+    public function update(Request $request)
+    {
+        $this->normalizeParent($request);
+        $this->normalizeAttributes($request);
+
+        $data = $request->validate($this->rules(), $this->messages());
+
+        $category = category::findOrFail($request->input('cat_id'));
+
+        // تصویر
+        $img_path = $category->image;
+        if ($request->filled('removedImg') && $category->image) {
+            Storage::disk('public')->delete($category->image);
+            $img_path = null;
+        }
+        if ($request->hasFile('image')) {
+            if ($category->image) {
+                Storage::disk('public')->delete($category->image);
+            }
+            $img_path = $request->file('image')->store('categoryImgs', 'public');
+        }
+
+        $category->update([
+            'title' => $data['title'],
+            'description' => $data['description'] ?? null,
+            'parent_id' => $data['parent_id'] ?? 0,
+            'show_in_home' => $request['show_in_home'] ?? 0,
+            'image' => $img_path,
+        ]);
+
+        $attributes = $data['attributes'] ?? [];
+
+        $colorId = $category->attributes()->where('key', 'رنگ')->value('id');
+
+        // اگه کاربر خودش «رنگ» فرستاده، تکراری نشه
+        $attributes = array_values(array_filter(
+            $attributes,
+            fn($a) => trim((string)($a['key'] ?? '')) !== 'رنگ'
+        ));
+
+        array_unshift($attributes, ['id' => $colorId, 'key' => 'رنگ']);
+
+        $this->syncAttributes($category, $attributes);
+
+        return redirect()->back()->with('message', 'دسته‌بندی به‌روزرسانی شد.');
+    }
+
+    public function delete($id)
+    {
+        $category = category::find($id);
+        if ($category) {
+            if ($category['image']) {
+                Storage::disk('public')->delete($category['image']);
+            }
+            $name = $category['title'];
+            $category->delete();
+        } else {
+            return to_route('category.adminIndex')->with('message', 'چنین دسته بندی وجود ندارد.');
+        }
+        return to_route('category.adminIndex')->with('message', 'دسته بندی ' . $name . ' حذف شد.');
+    }
+
+    public function relatedProducts(category $category)
+    {
+        // return $category;
+        // $logo = logo::first();
+        // $services = service::all();
+        $categories = category::with('products')->has('products')->get();
+        $products = $category->products;
+        foreach ($products as $product) {
+            if ($product->media->isNotEmpty()) {
+                foreach ($product->media as $media) {
+                    if ($media['is_main']) {
+                        $product['image'] = $media['media_path'];
+                        break;
+                    } else {
+                        $product['image'] = 'default.jpg';
+                    }
+                }
+            } else {
+                $product['image'] = 'default.jpg';
+            }
+        }
+        $setting = homeSetting::document();
+        return view('user.product.index', [
+            'currentCat' => $category,
+            'categories' => $categories,
+            'products' => $products,
+            'setting' => $setting
+        ]);
+    }
+
+    public function index()
+    {
+        $products = product::all();
+
+        $user = Auth::user();
+        $cats = category::all();
+        $setting = homeSetting::document();
+        return view('user.category.index', [
+            'products' => $products,
+            'setting' => $setting,
+            'categories' => $cats,
+            'user' => $user
+        ]);
+    }
+
+    private function normalizeParent(Request $request): void
+    {
+        if ($request->parent_id == 0) {
+            $request->merge(['parent_id' => null]);
+        }
+    }
+
+    private function normalizeAttributes(Request $request): void
+    {
+        $raw = $request->input('attributes', []);
+        if (!is_array($raw)) {
+            $raw = [];
+        }
+
+        $clean = [];
+        foreach ($raw as $item) {
+            if (is_string($item)) {
+                $item = ['id' => null, 'key' => $item];
+            }
+            if (!is_array($item)) {
+                continue;
+            }
+
+            $key = trim((string)($item['key'] ?? ''));
+            if ($key === '') {
+                continue;
+            }
+
+            $id = $item['id'] ?? null;
+            $clean[] = [
+                'id' => ($id === '' || $id === null) ? null : $id,
+                'key' => $key,
+            ];
+        }
+
+        $request->merge(['attributes' => $clean]);
+    }
+
+    private function rules(): array
+    {
+        return [
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'parent_id' => ['nullable', 'exists:categories,id'],
+            'image' => ['nullable', 'image', 'max:2048'],
+            'attributes' => ['nullable', 'array'],
+            'attributes.*.id' => ['nullable', 'integer'],
+            'attributes.*.key' => ['nullable', 'string', 'max:255'],
+            // 'attributes.*.type' => ['nullable', 'in:text,color'],
+        ];
+    }
+
+    private function messages(): array
+    {
+        return [
+            'title.required' => 'پر کردن این فیلد الزامی است.',
+            'title.max' => 'عنوان نباید بیشتر از ۲۵۵ کاراکتر باشد.',
+            'image.image' => 'فایل انتخاب‌شده باید تصویر باشد.',
+            'image.max' => 'حجم فایل نباید بیشتر از ۲ مگابایت باشد.',
+            'parent_id.exists' => 'دسته والد انتخاب‌شده معتبر نیست.',
+            // 'attributes.*.type.in' => 'نوع ویژگی فقط می‌تواند متن یا رنگ باشد.',
+        ];
+    }
+
+    /**
+     * ویژگی‌های دسته رو با id سینک می‌کنه:
+     *  - ردیف با id موجود  → آپدیت (id ثابت می‌مونه و مقدارهای ثبت‌شده توی محصول‌ها سالم می‌مونن)
+     *  - ردیف بدون id      → ساخت
+     *  - ردیف حذف‌شده      → حذف همراه با مقدارهای وابسته (چون cascade نداریم)
+     */
+    private function syncAttributes(category $category, array $items): void
+    {
+        $rows = collect($items)
+            ->map(fn($i) => [
+                'id' => $i['id'] ?? null,
+                'key' => trim((string)($i['key'] ?? '')),
+            ])
+            ->filter(fn($i) => $i['key'] !== '')
+            ->unique('key')
+            ->values();
+
+        $keep = [];
+        foreach ($rows as $row) {
+            $attr = $category->attributes()->updateOrCreate(
+                ['id' => $row['id'] ?: null],
+                ['key' => $row['key']]
+            );
+            $keep[] = $attr->id;
+        }
+
+        $removedNames = $category->attributes()->whereNotIn('id', $keep)->pluck('key');
+        $removedIds = $category->attributes()->whereNotIn('id', $keep)->pluck('id');
+        if ($removedNames->isNotEmpty()) {
+            package_attribute::whereIn('attribute_id', $removedIds)->delete();
+            product_attributes::whereIn('attribute_name', $removedNames)->delete();
+            attribute::whereIn('id', $removedIds)->delete();
+        }
+    }
 }

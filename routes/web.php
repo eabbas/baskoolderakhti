@@ -1,284 +1,342 @@
 <?php
 
+use App\Http\Controllers\CartsController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\RoleController;
-use App\Http\Controllers\PermisionController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CategoryController;
-use App\Http\Controllers\ProductController;
-use App\Http\Controllers\HeroController;
-use App\Http\Controllers\BrandController;
-use App\Http\Controllers\ProductLabelsController;
-use App\Http\Controllers\BannerController;
-use App\Http\Controllers\CartController;
-use App\Http\Controllers\StaticUserController;
-use App\Http\Controllers\AdvertisementController;
-use App\Http\Controllers\OrderController;
-use App\Http\Controllers\SupportInformationController;
-use App\Http\Controllers\HeaderSettingController;
 use App\Http\Controllers\DiscuntCodeController;
-use App\Http\Controllers\AddressController;
-use App\Http\Controllers\MainStoreController;
-use App\Http\Controllers\StoreController;
-use App\Http\Middleware\checkUserExist;
-use App\Http\Middleware\checkAuthUser;
-use App\Http\Middleware\authUser;
+use App\Http\Controllers\StaticUserController;
+use App\Http\Controllers\ProductController;
+use App\Http\Middleware\AuthMiddleware;
+use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\checkAccess;
+use App\Http\Controllers\SettingController;
+use App\Http\Controllers\StoryController;
+use App\Http\Controllers\MainStoryController;
+use App\Http\Controllers\AboutUsController;
+use App\Http\Controllers\FavoriteProductController;
+use App\Http\Controllers\ContactUsController;
+use App\Http\Controllers\OrdersController;
+use App\Http\Controllers\PackController;
+use App\Http\Controllers\SearchController;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use App\Models\role_permision;
+use App\Http\Controllers\BrandController;
+use App\Http\Controllers\RolePermisionController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\ShippingRatesController;
 use App\Models\permision;
-
-
-Route::get('/permision',function(){
-    for ($i=0; $i <56 ; $i++) { 
-        role_permision::create([
-            'role_id'=>1,
-            'permision_id'=>$i,
-        ]);
+use App\Models\role;
+use App\Models\role_permision;
+Route::get('/permisions',function(){
+    $permisions=permision::all();
+    $role=role::where('en_title','owner')->first();
+    foreach ($permisions as $permision) {
+        role_permision::updateOrCreate(['role_id' => $role->id,'permision_id' => $permision->id,],[]);
     }
 });
-Route::get('/test',function(){
-    Schema::table('products',function(Blueprint $table){
-        $table->longText('description')->nullable()->change();
-    });
-});
+Route::get('/', [SettingController::class, 'home'])->name('home');
 
-Route::get('/',[UserController::class,'firstPage'])->name('firstpage');
-Route::get('/setting',[UserController::class,'setting']);
-Route::get('/1',function (){
-    return view('1');
-});
+Route::get('/login', [UserController::class, 'login'])->name('login')->middleware(AuthMiddleware::class);
+Route::get('/signup', [UserController::class, "create"])->name('signup')->middleware(AuthMiddleware::class);
+Route::post('/check', [UserController::class, "checkAuth"])->name('checkAuth');
+Route::get('/logout', [UserController::class, "logout"])->name('logout');
+Route::get('/setPassword/{user}', [UserController::class, 'setPassword'])->name('setPassword');
+Route::post('/savePassword/{user}', [UserController::class, 'savePassword'])->name('savePassword');
 
-Route::get('/login', function () { $user = Auth::user(); return view('login' , ['user' => $user]); })->middleware(checkAuthUser::class);
-Route::get('/signup', function () { $user = Auth::user(); return view('signup' , ['user' => $user]); })->middleware(checkAuthUser::class);
-
-Route::get('/login/amir' , function(){
-    $user = Auth::user();
-    return view('admin.user.document_login_amir' , ['user' => $user]);
-});;
-
+Route::get('/checkout', [CartsController::class, 'checkout'])->name('checkout');
 Route::group([
-    'prefix' => 'store',
-    'as' => 'store.',
-    'controller' => StoreController::class,
-] , function(){
-    Route::get('/create' , 'create')->middleware(authUser::class)->middleware(checkAccess::class . ':story_media_create')->name('create');
-    Route::get('/index' , 'index')->middleware(authUser::class)->middleware(checkAccess::class . ':story_media_list')->name('index');
-    Route::post('/store' , 'store')->middleware(authUser::class)->middleware(checkAccess::class . ':story_media_create')->name('store');
-    Route::get('/delete/{store}' , 'delete')->middleware(authUser::class)->middleware(checkAccess::class . ':story_media_delete')->name('delete');
-    Route::get('/edit/{store}' , 'edit')->middleware(authUser::class)->middleware(checkAccess::class . ':story_media_edit')->name('edit');
-    Route::post('/update' , 'update')->middleware(authUser::class)->middleware(checkAccess::class . ':story_media_edit')->name('update');
-});
-
-
-Route::group([
-    'prefix' => 'main_store',
-    'as' => 'main_store.',
-    'controller' => MainStoreController::class,
-    ] , function(){
-        Route::get('/create' , 'create')->middleware(authUser::class)->middleware(checkAccess::class . ':story_create')->name('create');
-        Route::post('/store' , 'store')->middleware(authUser::class)->middleware(checkAccess::class . ':story_create')->name('store');
-        Route::get('/delete/{main_store}' , 'delete')->middleware(authUser::class)->middleware(checkAccess::class . ':story_delete')->name('delete');
-        Route::get('/index' , 'index')->middleware(authUser::class)->middleware(checkAccess::class . ':story_list')->name('index');
-        Route::get('/edit/{main_store}' , 'edit')->middleware(authUser::class)->middleware(checkAccess::class . ':story_edit')->name('edit');
-        Route::post('/update' , 'update')->middleware(authUser::class)->middleware(checkAccess::class . ':story_edit')->name('update');
-        Route::post('/add/store' , 'add_store')->name('add_store');
-        Route::get('/store/content/{main_store}' , 'store_content')->name('store_content');
-});
-
-Route::get('/search', function(){
-    return view('search');
-});
-Route::group([
-    'prefix'=>'user',
-    'as'=>'user.',
-    'controller'=>UserController::class,
+    'prefix'=>'discuntCode',
+    'as'=>'discuntCode.',
+    'controller'=>DiscuntCodeController::class,
+    'middleware'=>[AuthMiddleware::class],
 ],function(){
-    Route::get('/create','create')->middleware(authUser::class)->middleware(checkAccess::class . ':user_create')->name('create');
-    Route::post('/store','store')->name('store');
-    Route::post('/createUser','createUser')->middleware(authUser::class)->middleware(checkAccess::class . ':user_create')->name('createUser');
-    Route::get('/list','list')->middleware(authUser::class)->middleware(checkAccess::class . ':user_list')->name('list');
-    Route::get('/single/{user}','single')->middleware(authUser::class)->middleware(checkAccess::class . ':user_single')->name('single');
-    Route::get('/edit/{user}','edit')->middleware(authUser::class)->middleware(checkAccess::class . ':user_edit')->name('edit');
-    Route::post('/update/{user}','update')->middleware(authUser::class)->middleware(checkAccess::class . ':user_edit')->name('update');
-    Route::get('/delete/{user}','delete')->middleware(authUser::class)->middleware(checkAccess::class . ':user_delete')->name('delete');
-    // Route::post('/edit/profile','editProfile')->name('editProfile');
-    Route::post('/edit/profile/{user}','editProfile')->middleware(authUser::class)->name('editProfile');
-    Route::post('/change/avatar/{user}','changeAvatar')->middleware(authUser::class)->name('changeAvatar');
-    Route::post('/change/password/{user}','changePassword')->middleware(authUser::class)->name('changePassword');
+    Route::get('/create','create')->name('create')->middleware(checkAccess::class . ':create_discuntCode');
+    Route::post('/store','store')->name('store')->middleware(checkAccess::class . ':create_discuntCode');
+    Route::get('/list','list')->name('list')->middleware(checkAccess::class . ':list_discuntCode');
+    Route::get('/edit/{discuntCode}','edit')->name('edit')->middleware(checkAccess::class . ':edit_discuntCode');
+    Route::post('/update/{discuntCode}','update')->name('update')->middleware(checkAccess::class . ':edit_discuntCode');
+    Route::get('/delete/{discuntCode}','delete')->name('delete')->middleware(checkAccess::class . ':delete_discuntCode');
+    Route::get('/add_discunt_to_products_form','add_discunt_to_products_form')->name('add_discunt_to_products_form')->middleware(checkAccess::class . ':create_thirdPrice');
+    Route::post('/add_discunt_to_products_store','add_discunt_to_products_store')->name('add_discunt_to_products_store')->middleware(checkAccess::class . ':create_thirdPrice');
+    Route::get('/add_discunt_to_products_list','add_discunt_to_products_list')->name('add_discunt_to_products_list')->middleware(checkAccess::class . ':list_thirdPrice');
+    Route::get('/add_discunt_to_products_editForm/{product}','add_discunt_to_products_editForm')->name('add_discunt_to_products_editForm')->middleware(checkAccess::class . ':edit_thirdPrice');
+    Route::post('/add_discunt_to_products_update','add_discunt_to_products_update')->name('add_discunt_to_products_update')->middleware(checkAccess::class . ':edit_thirdPrice');
+    Route::post('/add_discunt_to_products_delete','add_discunt_to_products_delete')->name('add_discunt_to_products_delete')->middleware(checkAccess::class . ':delete_thirdPrice');
+    Route::post('/checkCode','checkCode')->name('checkCode')->withoutMiddleware([AuthMiddleware::class]);
+});
+Route::group([
+    'prefix' => 'users',
+    'controller' => UserController::class,
+    'as' => 'user.',
+    'middleware' => [AuthMiddleware::class]
+], function () {
+    Route::post("/store", "store")->name('store')->withoutMiddleware([AuthMiddleware::class]);
+    Route::post("/check", "check")->name('check')->withoutMiddleware([AuthMiddleware::class]);
+    Route::get("/logout", "logout")->name('logout');
+    Route::get("/", "index")->name('list');
+    Route::get("/panel/{user}", "panel")->name('panel');
+    Route::get('/profile/{user?}', 'profile')->name('profile');
+    Route::get('/show/{user}', 'show')->name('show')->middleware(checkAccess::class . ':single_user');
+    Route::get("/edit/{user}", "edit")->name('edit')->middleware(checkAccess::class . ':edit_user');
+    Route::post("/update", "update")->name('update')->middleware(checkAccess::class . ':edit_user');
+    Route::get("/delete/{user}", "delete")->name('delete')->middleware(checkAccess::class . ':delete_user');
+    Route::get('/compelete', 'compelete_form')->name('compelete_form');
+    Route::post('/save', 'save')->name('save');
+    Route::get('/setting', 'setting')->name('setting');
+    Route::post('/set', 'set')->name('set');
+    route::post('/set_order', 'set_order')->name('set_order');
+    Route::get('/create_user', 'create_user')->name('create_user')->middleware(checkAccess::class . ':create_user');
+    Route::post('/store_user', 'store_user')->name('store_user')->middleware(checkAccess::class . ':create_user');
+    Route::get('/dashboard', 'dashboard')->name('dashboard');
+});
 
-    Route::get('/login/page','loginPage')->name('loginPage')->middleware(checkAuthUser::class);
-    Route::post('/login','login')->name('login')->middleware(checkUserExist::class);
-    Route::post('/signup','signup')->name('signup');
-    Route::get('/logOut','logOut')->name('logOut');
-    Route::get('/dashboard','dashboard')->middleware(authUser::class)->name('dashboard');
-    Route::get('/profile','profile')->middleware(authUser::class)->name('profile');
-    Route::post('/send/code/login','send_code_login')->name('send_code_login');
-    Route::post('/send/code/signup','send_code_signup')->name('send_code_signup');
-    Route::post('/remove/activation/code','removeActivationCode')->name('removeActivationCode');
-    // Route::post('/signup_signin','signup_signin')->name('signup_signin');
-    Route::post('/signup_with_ajax','signup_with_ajax')->name('signup_with_ajax');
-    Route::post('/signin_with_ajax','signin_with_ajax')->name('signin_with_ajax');
-    Route::post('/checkUser','checkUser')->name('checkUser');
-    Route::any('/cartInformation','cartInformation')->name('cartInformation');
+// category routes
+Route::group([
+    'prefix' => 'category',
+    'controller' => CategoryController::class,
+    'as' => 'category.',
+    'middleware' => [AuthMiddleware::class]
+], function () {
+    Route::get('/create', 'create')->name('create')->middleware(checkAccess::class . ':create_category');
+    Route::post('/store', 'store')->name('store')->middleware(checkAccess::class . ':create_category');
+    Route::get('/admin/list', 'adminIndex')->name('adminIndex')->middleware(checkAccess::class . ':list_category');
+    Route::post('/admin/show', 'adminShow')->name('adminShow')->middleware(checkAccess::class . ':single_category');
+    Route::post('/edit', 'edit')->name('edit')->middleware(checkAccess::class . ':edit_category');
+    Route::post('/update', 'update')->name('update')->middleware(checkAccess::class . ':edit_category');
+    Route::get('/delete/{id}', 'delete')->name('delete')->middleware(checkAccess::class . ':delete_category');
+    Route::get('/list', 'index')->name('index')->withoutMiddleware([AuthMiddleware::class]);;
+    Route::get('/relatedProducts/{category}', 'relatedProducts')->missing(function () {
+        return to_route('missing');
+
+    })->name('relatedProducts')->withoutMiddleware([AuthMiddleware::class]);;
+    Route::get('/show' , 'show')->name('show')->withoutMiddleware([AuthMiddleware::class]);;
+    Route::delete('/bulk-delete', 'bulkDelete')->name('bulkDelete');
+
+    // Route::get('/show/{category}', 'show')->withoutMiddleware(AdminMiddleware::class)->missing(function () {
+    //     return to_route('missing');
+    // })->name('show');
+    // Route::post('/showSubCategories', 'showSubCats')->withoutMiddleware(AdminMiddleware::class)->name('showSubCats');
+    // Route::post('/admin/deleteAll', 'deleteAll')->name('deleteAll');
+});
+
+
+// product routes
+Route::group([
+    'prefix' => 'product',
+    'controller' => ProductController::class,
+    'as' => 'product.',
+    'middleware' => [AuthMiddleware::class]
+], function () {
+    Route::get('/create', 'create')->name('create')->middleware(checkAccess::class . ':create_product');
+    Route::post('/store', 'store')->name('store')->middleware(checkAccess::class . ':create_product');
+    Route::get('/admin/list', 'adminIndex')->name('adminIndex')->middleware(checkAccess::class . ':list_product');
+    Route::post('/edit', 'edit')->name('edit')->middleware(checkAccess::class . ':edit_product');
+    Route::post('/update', 'update')->name('update')->middleware(checkAccess::class . ':edit_product');
+    Route::get('/delete/{id}', 'delete')->name('delete')->middleware(checkAccess::class . ':delete_product');
+    Route::get('/show/{product}', 'show')->withoutMiddleware(AdminMiddleware::class)->missing(function () {
+        return to_route('missing');
+    })->name('show')->withoutMiddleware([AuthMiddleware::class]);
+    Route::get('/list', 'index')->withoutMiddleware(AdminMiddleware::class)->name('index')->withoutMiddleware([AuthMiddleware::class]);
+    Route::post('/filterRelatedProducts', 'filter')->withoutMiddleware(AdminMiddleware::class)->name('filter');
+    Route::post('/search', 'search')->withoutMiddleware(AdminMiddleware::class)->name('search')->withoutMiddleware([AuthMiddleware::class]);
+    Route::post('/searchResult', 'searchResult')->withoutMiddleware(AdminMiddleware::class)->name('searchResult');
+    // Route::get('/admin/show/{product}', 'adminShow')->missing(function () {
+    //     return to_route('missing');
+    // })->name('adminShow');
+    Route::post('/admin/deleteAll', 'deleteAll')->name('deleteAll');
+});
+
+Route::group([
+    'prefix'=>'setting',
+    'controller'=>SettingController::class,
+    'middleware' => [AuthMiddleware::class],
+    'as'=>'setting.'
+
+], function(){
+    Route::get('/headerSettings', 'headerSettings')->name('headerSettings')->middleware(checkAccess::class . ':setting');
+    Route::post('/storeHeaderSetting', 'storeHeaderSetting')->name('storeHeaderSetting')->middleware(checkAccess::class . ':setting');
+    Route::get('/bannerSettings', 'bannerSettings')->name('bannerSettings')->middleware(checkAccess::class . ':setting');
+    Route::post('/storeBanners', 'storeBanners')->name('storeBanners')->middleware(checkAccess::class . ':setting');
+    
+    Route::get('/settingCategory' , 'settingCategory')->name('settingCategory')->middleware(checkAccess::class . ':setting');
+    Route::post('/sroresettingCategory' , 'sroresettingCategory')->name('sroresettingCategory')->middleware(checkAccess::class . ':setting');
+    
+    Route::get('/cardSettings', 'cardSettings')->name('cardSettings')->middleware(checkAccess::class . ':setting');
+    Route::post('/cardStore', 'cardStore')->name('cardStore')->middleware(checkAccess::class . ':setting');
+    Route::get('/serviceSettings', 'serviceSettings')->name('serviceSettings')->middleware(checkAccess::class . ':setting');
+    Route::post('/serviceStore', 'serviceStore')->name('serviceStore')->middleware(checkAccess::class . ':setting');
+    Route::get('/footerSettings', 'footerSettings')->name('footerSettings')->middleware(checkAccess::class . ':setting');
+    Route::post('/footerStore', 'footerStore')->name('footerStore')->middleware(checkAccess::class . ':setting');
+    Route::get('/packSetting', 'packSetting')->name('packSetting')->middleware(checkAccess::class . ':setting');
+    Route::post('/storePackSetting', 'storePackSetting')->name('storePackSetting')->middleware(checkAccess::class . ':setting');
+    Route::get('/shippingSetting', 'shippingSetting')->name('shippingSetting')->middleware(checkAccess::class . ':setting');
+    Route::post('/storeInitialPrice', 'storeInitialPrice')->name('storeInitialPrice')->middleware(checkAccess::class . ':setting');
+    Route::get('/login_singupPageSetting', 'login_singupPageSetting')->name('login_singupPageSetting')->middleware(checkAccess::class . ':setting');
+    Route::post('/storeLogin_singupPageSetting', 'storeLogin_singupPageSetting')->name('storeLogin_singupPageSetting')->middleware(checkAccess::class . ':setting');
+    Route::get('/contactUsSetting', 'contactUsSetting')->name('contactUsSetting')->middleware(checkAccess::class . ':setting');
+    Route::post('/storeContactUsSetting', 'storeContactUsSetting')->name('storeContactUsSetting')->middleware(checkAccess::class . ':setting');
+});
+
+Route::group([
+    'prefix'=>'search',
+    'controller'=>SearchController::class,
+    'as'=>'search.'
+], function(){
+    // Route::post('/', 'search')->name('search');
+    Route::get('/', 'page')->name('page');
+    Route::post('/getPaginatedFilters', 'getPaginatedFilters')->name('paginatedFilters');
+});
+
+Route::group([
+    'prefix'=>'cart',
+    'controller'=>CartsController::class,
+    'as'=>'cart.'
+], function(){
+    Route::get('/', 'list')->name('list');
+});
+
+// aboutUs
+Route::group([
+    'prefix' => 'aboutUs',
+    'controller' => AboutUsController::class,
+    'as' => 'aboutUs.',
+    'middleware' => [AuthMiddleware::class]
+], function () {
+    Route::get('/create_edit', 'create_edit')->name('create_edit')->middleware(checkAccess::class . ':aboutUs');
+    Route::post('/updateOrcreate', 'updateOrcreate')->name('updateOrcreate')->middleware(checkAccess::class . ':aboutUs');
+    Route::get('/aboutUs', 'index')->name('list')->middleware(checkAccess::class . ':aboutUs');
+    Route::get('/delete/{aboutUs}', 'delete')->name('delete')->middleware(checkAccess::class . ':aboutUs');
+    Route::get('/clientList', 'clientList')->name('clientList')->withoutMiddleware([AuthMiddleware::class]);
+});
+
+///contactUs
+Route::group([
+    'prefix' => 'contactUs',
+    'controller' => contactUsController::class,
+    'as' => 'contactUs.',
+    'middleware' => [AuthMiddleware::class]
+], function () {
+    Route::get('/create', 'create')->name('create')->withoutMiddleware([AuthMiddleware::class]);
+    Route::post('/store', 'store')->name('store')->withoutMiddleware([AuthMiddleware::class]);
+    Route::get('/myMessage', 'myMessage')->name('myMessage');
+    Route::get('/contactUs', 'index')->name('list')->middleware(checkAccess::class . ':all_ticket_list');
+    Route::get('/single/{contactUs}', 'single')->name('single');
+    Route::get('/clientSingle/{contactUs}', 'clientSingle')->name('show');
+    Route::get('/edit/{contactUs}', 'edit')->name('edit')->middleware(checkAccess::class . ':all_ticket_list');
+    Route::post('/update', 'update')->name('update')->middleware(checkAccess::class . ':all_ticket_list');
+    Route::get('/delete/{contactUs}', 'delete')->name('delete')->middleware(checkAccess::class . ':all_ticket_list');
+    Route::post('/deleteAll', 'deleteAll')->name('deleteAll')->middleware(checkAccess::class . ':all_ticket_list');
+});
+
+Route::group([
+    'prefix'=>'order',
+    'controller'=>OrdersController::class,
+    'middleware'=>AuthMiddleware::class,
+    'as'=>'order.'
+], function(){
+    Route::get('/create', 'create')->name('create');
+    Route::post('/store', 'store')->name('store')->withoutMiddleware([AuthMiddleware::class]);
+    Route::get('/index', 'index')->name('index')->middleware(checkAccess::class . ':list_order');
+    Route::get('/userOrders', 'userOrders')->name('userOrders');
+});
+
+Route::group([
+    'prefix'=>'pack',
+    'controller'=>PackController::class,
+    'middleware'=>[AuthMiddleware::class],
+    'as'=>'pack.'
+], function(){
+    Route::get('/create', 'create')->name('create')->middleware(checkAccess::class . ':create_pack');
+    Route::Post('/store', 'store')->name('store')->middleware(checkAccess::class . ':create_pack');
+    Route::get('/edit/{pack}', 'edit')->name('edit')->middleware(checkAccess::class . ':edit_pack');
+    Route::post('/update/{pack}', 'update')->name('update')->middleware(checkAccess::class . ':edit_pack');
+    Route::get('/delete/{pack}', 'delete')->name('delete')->middleware(checkAccess::class . ':delete_pack');
+    Route::get('/', 'index')->name('index')->middleware(checkAccess::class . ':list_pack');
+    Route::get('/list', 'list')->name('list')->withoutMiddleware([AuthMiddleware::class]);
+    Route::get('/single/{pack}', 'single')->name('single')->withoutMiddleware([AuthMiddleware::class]);
+});
+
+
+
+route::group([
+    'prefix'=>'brand',
+    'as'=>'brand.',
+    'controller'=>BrandController::class,
+    'middleware'=>[AuthMiddleware::class],
+],function(){
+    Route::get('/create','create')->name('create')->middleware(checkAccess::class . ':create_brand');
+    Route::post('/store','store')->name('store')->middleware(checkAccess::class . ':create_brand');
+    Route::get('/list','list')->name('list')->middleware(checkAccess::class . ':list_brand');
+    Route::get('/single/{brand}','single')->name('single')->middleware(checkAccess::class . ':single_brand');
+    Route::get('/edit/{brand}','edit')->name('edit')->middleware(checkAccess::class . ':edit_brand');
+    Route::post('/update/{brand}','update')->name('update')->middleware(checkAccess::class . ':edit_brand');
+    Route::get('/delete/{brand}','delete')->name('delete')->middleware(checkAccess::class . ':delete_brand');
 });
 Route::group([
     'prefix'=>'role',
     'as'=>'role.',
     'controller'=>RoleController::class,
+    'middleware'=>[AuthMiddleware::class],
 ],function(){
-    Route::get('/create','create')->middleware(authUser::class)->middleware(checkAccess::class . ':role_create')->name('create');
-    Route::post('/store','store')->middleware(authUser::class)->middleware(checkAccess::class . ':role_create')->name('store');
-    Route::get('/list','list')->middleware(authUser::class)->middleware(checkAccess::class . ':role_list')->name('list');
-    Route::post('/update','update')->middleware(authUser::class)->middleware(checkAccess::class . ':role_edit')->name('update');
-    Route::get('/delete/{role}','delete')->middleware(authUser::class)->middleware(checkAccess::class . ':role_delete')->name('delete');
-    Route::get('/getRole/{role}','getRole')->name('getRole');
-    Route::get('/get/role/users/{role}','getUsers')->name('getUsers');
-    Route::get('/get/role/permisions/{role}','getpermisions')->name('getpermisions');
+    Route::get('/create','create')->name('create')->middleware(checkAccess::class . ':create_role');
+    Route::post('/store','store')->name('store')->middleware(checkAccess::class . ':create_role');
+    Route::get('/list','list')->name('list')->middleware(checkAccess::class . ':list_role');
+    Route::post('/update','update')->name('update')->middleware(checkAccess::class . ':edit_role');
+    Route::get('/delete/{role}','delete')->name('delete')->middleware(checkAccess::class . ':delete_role');
+    Route::get('/getRole/{role}','getRole')->name('getRole')->withoutMiddleware([AuthMiddleware::class]);
+    Route::get('/get/role/users/{role}','getUsers')->name('getUsers')->withoutMiddleware([AuthMiddleware::class]);
+    Route::get('/get/role/permisions/{role}','getpermisions')->name('getpermisions')->withoutMiddleware([AuthMiddleware::class]);
 });
+route::group([
+    'prefix'=>'staticUser',
+    'as'=>'staticUser.',
+    'controller'=>StaticUserController::class,
+    'middleware' => [AuthMiddleware::class]
+],function(){
+    Route::get('/create','create')->name('create')->middleware(checkAccess::class . ':staticUser');
+    Route::post('/store','store')->name('store')->middleware(checkAccess::class . ':staticUser');
+    Route::get('/list','list')->name('list')->middleware(checkAccess::class . ':staticUser');
+    Route::get('/edit/{staticUser}','edit')->name('edit')->middleware(checkAccess::class . ':staticUser');
+    Route::post('/update/{staticUser}','update')->name('update')->middleware(checkAccess::class . ':staticUser');
+    Route::get('/delete/{staticUser}','delete')->name('delete')->middleware(checkAccess::class . ':staticUser');
+});
+route::group([
+    'prefix'=>'favoriteProduct',
+    'as'=>'favoriteProduct.',
+    'controller'=>FavoriteProductController::class,
+],function(){
+    Route::get('/add/{product}','add')->name('add');
+    Route::get('/remove/{product}','remove')->name('remove');
+    Route::get('/list','list')->name('list')->middleware([AuthMiddleware::class]);
+});
+
 Route::group([
-    'prefix'=>'permision',
-    'as'=>'permision.',
-    'controller'=>PermisionController::class,
-],function(){
-    Route::get('/create','create')->name('create');
-    Route::post('/store','store')->name('store');
-    Route::get('/list','list')->name('list');
-    Route::get('/edit/{permision}','edit')->name('edit');
-    Route::post('/update/{permision}','update')->name('update');
-    Route::get('/delete/{permision}','delete')->name('delete');
-    Route::get('/getPermision/{permision}','getPermision')->name('getPermision');
-    Route::get('/get/permision/users/{permision}','getUsers')->name('getUsers');
-    Route::get('/get/permision/roles/{permision}','getroles')->name('getroles');
-
-});
-route::group([
-    'prefix'=>'product',
-    'as'=>'product.',
-    'controller'=>ProductController::class,
-],function(){
-    Route::get('/create','create')->middleware(authUser::class)->middleware(checkAccess::class . ':product_create')->name('create');
-    Route::post('/store','store')->middleware(authUser::class)->middleware(checkAccess::class . ':product_create')->name('store');
-    Route::post('/searchProduct','searchProduct')->name('searchProduct');
-    Route::get('/list','list')->middleware(authUser::class)->middleware(checkAccess::class . ':product_list')->name('list');
-    Route::get('/single/product/{product}','single')->middleware(authUser::class)->middleware(checkAccess::class . ':product_single')->name('single');
-    Route::get('/single/package/{package}','singlePackage')->middleware(authUser::class)->middleware(checkAccess::class . ':product_single')->name('singlePackage');
-    Route::get('/edit/{product}','edit')->middleware(authUser::class)->middleware(checkAccess::class . ':product_edit')->name('edit');
-    Route::post('/update/{product}','update')->middleware(authUser::class)->middleware(checkAccess::class . ':product_edit')->name('update');
-    Route::get('/delete/{product}','delete')->middleware(authUser::class)->middleware(checkAccess::class . ':product_delete')->name('delete');
-    Route::get('category/attributes/{category}','categoryAttributes')->name('categoryAttributes');
-    Route::get('/packages/{product}','packages')->name('packages');
-    Route::get('/attributes/{product}','attributes')->name('attributes');
-    // Route::post('/get/filtered/products','getFilteredProducts')->name('getFilteredProducts');
-    Route::post('/get/filtered/products','getFilters')->name('getFilters');
-
-    
-    Route::get('/client/product/{product}','client_pro_single')->name('client_pro_single');
-    Route::get('/header/test','header_test')->name('header_test');
-});
-route::group([
-    'prefix'=>'cart',
-    'as'=>'cart.',
-    'controller'=>CartController::class,
-],function(){    
-    Route::post('/store/cart','store')->name('store');
-    Route::post('/update/cart/{cart}','update')->middleware(authUser::class)->name('update');
-    Route::get('/delete/cart/{cart}','delete')->middleware(authUser::class)->name('delete');
-    Route::get('/list/cart','list')->middleware(authUser::class)->name('list');
-    Route::get('/user/cart/list','userCartList')->name('userCartList');
-    Route::post('/checkOutForm','checkOutForm')->name('checkOutForm');
-});
-route::group([
-    'prefix'=>'order',
-    'as'=>'order.',
-    'controller'=>OrderController::class,
-],function(){    
-    Route::post('/store/order','store')->name('store');
-    Route::get('/list/order','list')->middleware(authUser::class)->middleware(checkAccess::class . ':order_list')->name('list');
-    Route::get('/edit/order','edit')->middleware(authUser::class)->middleware(checkAccess::class . ':order_edit')->name('edit');
-    Route::post('/update/order','update')->middleware(authUser::class)->middleware(checkAccess::class . ':order_edit')->name('update');
-    Route::get('/delete/order','delete')->middleware(authUser::class)->middleware(checkAccess::class . ':order_delete')->name('delete');
-});
-route::group([
-    'prefix'=>'category',
-    'as'=>'category.',
-    'controller'=>CategoryController::class,
-],function(){
-    Route::get('/create','create')->middleware(authUser::class)->middleware(checkAccess::class . ':category_create')->name('create');
-    Route::post('/store','store')->middleware(authUser::class)->middleware(checkAccess::class . ':category_create')->name('store');
-    Route::get('/list','list')->middleware(authUser::class)->middleware(checkAccess::class . ':category_list')->name('list');
-    Route::get('/single/{category}','single')->middleware(authUser::class)->middleware(checkAccess::class . ':category_single')->name('single');
-    Route::get('/edit/{category}','edit')->middleware(authUser::class)->middleware(checkAccess::class . ':category_edit')->name('edit');
-    Route::post('/update/{category}','update')->middleware(authUser::class)->middleware(checkAccess::class . ':category_edit')->name('update');
-    Route::get('/delete/{category}','delete')->middleware(authUser::class)->middleware(checkAccess::class . ':category_delete')->name('delete');
-});
-route::group([
-    'prefix'=>'brand',
-    'as'=>'brand.',
-    'controller'=>BrandController::class,
-],function(){
-    Route::get('/create','create')->middleware(authUser::class)->middleware(checkAccess::class . ':brand_create')->name('create');
-    Route::post('/store','store')->middleware(authUser::class)->middleware(checkAccess::class . ':brand_create')->name('store');
-    Route::get('/list','list')->middleware(authUser::class)->middleware(checkAccess::class . ':brand_list')->name('list');
-    Route::get('/single/{brand}','single')->middleware(authUser::class)->middleware(checkAccess::class . ':brand_single')->name('single');
-    Route::get('/edit/{brand}','edit')->middleware(authUser::class)->middleware(checkAccess::class . ':brand_edit')->name('edit');
-    Route::post('/update/{brand}','update')->middleware(authUser::class)->middleware(checkAccess::class . ':brand_edit')->name('update');
-    Route::get('/delete/{brand}','delete')->middleware(authUser::class)->middleware(checkAccess::class . ':brand_delete')->name('delete');
+    'prefix' => 'story',
+    'as' => 'story.',
+    'controller' => StoryController::class,
+    'middleware'=>[AuthMiddleware::class],
+] , function(){
+    Route::get('/create' , 'create')->name('create')->middleware(checkAccess::class . ':create_story');
+    Route::post('/store' , 'store')->name('store')->middleware(checkAccess::class . ':create_story');
+    Route::get('/index' , 'index')->name('index')->middleware(checkAccess::class . ':list_story');
+    Route::get('/edit/{story}' , 'edit')->name('edit')->middleware(checkAccess::class . ':edit_story');
+    Route::post('/update' , 'update')->name('update')->middleware(checkAccess::class . ':edit_story');
+    Route::get('/delete/{story}' , 'delete')->name('delete')->middleware(checkAccess::class . ':delete_story');
 });
 
-Route::get('check',function(){
-    $result['check']=Auth::check();
-    if(Auth::check()){
-        $result['user']=Auth::user();
-        $result['user']->roles;
-    }
-    dd($result);
-});
 Route::group([
-    'prefix'=>'address',
-    'as'=>'address.',
-    'controller'=>AddressController::class,
-],function(){
-    Route::get('/create','create')->middleware(authUser::class)->name('create');
-    Route::post('/store','store')->middleware(authUser::class)->name('store');
-    Route::get('/list','list')->middleware(authUser::class)->name('list');
-    Route::get('/get/address/{address}','getAddress')->name('getAddress');
-    Route::post('/update/{address}','update')->middleware(authUser::class)->name('update');
-    Route::get('/delete/{address}','delete')->middleware(authUser::class)->name('delete');
-    Route::post('/get/cities','getCities')->name('getCities');
-    Route::post('/create/ajax','createAjax')->name('createAjax');
+    'prefix' => 'main_story',
+    'as' => 'main_story.',
+    'controller' => MainStoryController::class,
+        'middleware'=>[AuthMiddleware::class],
+    ] , function(){
+        Route::get('/create' , 'create')->name('create')->middleware(checkAccess::class . ':create_story');
+        Route::post('/store' , 'store')->name('store')->middleware(checkAccess::class . ':create_story');
+        Route::get('/delete/{main_story}' , 'delete')->name('delete')->middleware(checkAccess::class . ':delete_story');
+        Route::get('/index' , 'index')->name('index')->middleware(checkAccess::class . ':list_story');
+        Route::get('/edit/{main_story}' , 'edit')->name('edit')->middleware(checkAccess::class . ':edit_story');
+        Route::post('/update' , 'update')->name('update')->middleware(checkAccess::class . ':edit_story');
+        Route::post('/add/story' , 'add_store')->name('add_store')->withoutMiddleware([AuthMiddleware::class]);
+        Route::get('/story/content/{main_story}' , 'store_content')->name('store_content')->withoutMiddleware([AuthMiddleware::class]);
 });
-route::group([
-    'prefix'=>'discuntCode',
-    'as'=>'discuntCode.',
-    'controller'=>DiscuntCodeController::class,
-],function(){
-    Route::get('/create','create')->middleware(authUser::class)->middleware(checkAccess::class . ':discuntCode_create')->name('create');
-    Route::post('/store','store')->middleware(authUser::class)->middleware(checkAccess::class . ':discuntCode_create')->name('store');
-    Route::get('/list','list')->middleware(authUser::class)->middleware(checkAccess::class . ':discuntCode_list')->name('list');
-    Route::get('/edit/{discuntCode}','edit')->middleware(authUser::class)->middleware(checkAccess::class . ':discuntCode_edit')->name('edit');
-    Route::post('/update/{discuntCode}','update')->middleware(authUser::class)->middleware(checkAccess::class . ':discuntCode_edit')->name('update');
-    Route::get('/delete/{discuntCode}','delete')->middleware(authUser::class)->middleware(checkAccess::class . ':discuntCode_delete')->name('delete');
-    Route::post('/checkCode','checkCode')->name('checkCode');
-});
-
-Route::get('/about/as' , [UserController::class , 'about_as'])->name('about_as');
-
-Route::get('/document/phone' , [UserController::class , 'document_phone'])->name('document_phone');
-
-Route::get('/single/amir/product' , function(){
-    $user = Auth::user();
-   return view("product.singleamir" , ['user' => $user]);
-})->name('single_amir');
-
-Route::get('/singup/amir' , function(){
-    $user = Auth::user();
-    return view("admin.user.document_singup_amir" , ['user' => $user]);
-});
-Route::get('/login/amir' , function(){
-    $user = Auth::user();
-    return view("admin.user.document_login_amir" , ['user' => $user]);
-});
-
-

@@ -14,11 +14,11 @@ return new class extends Migration
         Schema::create('brands', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('description')->nullable();
+            $table->longText('description')->nullable();
             $table->string('slug')->nullable();
             $table->string('logo_path')->nullable();
-            $table->string('is_active')->nullable();
-            $table->string('show_in_home')->nullable();
+            $table->string('is_active');
+            $table->string('show_in_home');
             $table->timestamps();
         });
     }

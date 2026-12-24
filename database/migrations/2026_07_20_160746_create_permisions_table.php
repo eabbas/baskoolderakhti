@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('permisions', function (Blueprint $table) {
             $table->id();
-            $table->string('fa_title')->nullable();;
-            $table->string('ea_title');
+            $table->string('fa_title');
+            $table->string('en_title');
             $table->timestamps();
         });
     }

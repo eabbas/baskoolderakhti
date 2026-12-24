@@ -6,17 +6,26 @@ use Illuminate\Database\Eloquent\Model;
 
 class address extends Model
 {
-    protected $fillable=[
+    protected $fillable = [
         'user_id',
         'city_id',
-        'location',
-        'province_id',
-        'phoneNumber',
-        'description',
+        'address',
         'postalCode',
-        'title',
     ];
+
     public function user(){
-        return $this->belongsTo(user::class);
+        return $this->belongsTo(User::class);
+    }
+
+    public function carts(){
+        return $this->hasMany(carts::class);
+    }
+
+    public function city(){
+        return $this->belongsTo(province_cities::class, 'city_id');
+    }
+
+    public function orders(){
+        return $this->hasMany(orders::class);
     }
 }

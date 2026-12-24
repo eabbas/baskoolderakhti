@@ -15,9 +15,15 @@ return new class extends Migration
             $table->id();
             $table->string("title")->nullable();
             $table->string("code")->unique();
-            $table->string("number")->nullable();
             $table->string("percent")->nullable();
+            $table->string("number")->nullable();
             $table->string("is_active");
+            $table->string('usage_limit')->nullable();
+            $table->string('discunt_type');
+            $table->string('discunt_value');
+            $table->string('free_shipping')->nullable();
+            $table->string('start_date')->nullable();
+            $table->string('end_date')->nullable();
             $table->timestamps();
         });
     }

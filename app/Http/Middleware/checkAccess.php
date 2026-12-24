@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Log;
 class checkAccess
 {
     /**
@@ -16,7 +17,7 @@ class checkAccess
      */
     public function handle(Request $request, Closure $next, $permision=null): Response
     {
-        
+        Log::info($permision);
         if(Auth::check()){
             if($permision){
                 if(!Gate::allows('access',[$permision])){
@@ -26,7 +27,7 @@ class checkAccess
                 return redirect('/');
             }
         }else{
-            return to_route('user.loginPage');
+            return to_route('login');
         }
         return $next($request);
     }
