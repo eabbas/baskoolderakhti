@@ -280,7 +280,7 @@
             <span class="text-gray-700 font-medium">{{ $setting['SignUpPhoneNumber'] ?? '09147794595' }}</span>
         </a>
     </div>
-    <a href="https://shahrpashm.com" class="absolute top-5 right-5 flex items-center gap-2 bg-[#1E3F34]/10 hover:bg-[#1E3F34]/30 text-[#1E3F34]/90 hover:text-[#1E3F34] px-4 py-2.5 rounded-2xl transition-all duration-300 shadow-sm hover:shadow-md border border-[#1E3F34]/60 backdrop-blur-sm font-medium text-sm group">
+    <a href="{{route('home')}}" class="absolute top-5 right-5 flex items-center gap-2 bg-[#1E3F34]/10 hover:bg-[#1E3F34]/30 text-[#1E3F34]/90 hover:text-[#1E3F34] px-4 py-2.5 rounded-2xl transition-all duration-300 shadow-sm hover:shadow-md border border-[#1E3F34]/60 backdrop-blur-sm font-medium text-sm group">
             <svg class="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"></path>
             </svg>
