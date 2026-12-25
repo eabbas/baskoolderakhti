@@ -88,7 +88,7 @@
                 <span class = "font-bold text-[#FBC830] text-[60px] max-lg:text-[40px] lg:text-nowrap">سرمایه شماست</span>
                
                 <p class = "text-[20px] w-[400px] flex items-center justify-center text-end leading-8   max-lg:w-full max-lg:text-center max-lg:mb-5 max-lg:text-[15px]">تامین و فروش انواع ترازوهای فروشگاهیم,پزشکی و ازمایشگاهی با بهترین کیفیت و قیمت مناسب</p>
-                <a class = "w-[220px] h-[50px] max-lg:h-[40px] bg-[#FBC830]  rounded-[30px] flex items-center justify-center gap-5 text-black text-[18px] lg:mt-6"href="#">
+                <a href="{{route('product.index')}}" class = "w-[220px] h-[50px] max-lg:h-[40px] bg-[#FBC830]  rounded-[30px] flex items-center justify-center gap-5 text-black text-[18px] lg:mt-6"href="#">
                     <svg class = "size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M440.6 273.4c4.7-4.5 7.4-10.8 7.4-17.4s-2.7-12.8-7.4-17.4l-176-168c-9.6-9.2-24.8-8.8-33.9 .8s-8.8 24.8 .8 33.9L364.1 232 24 232c-13.3 0-24 10.7-24 24s10.7 24 24 24l340.1 0L231.4 406.6c-9.6 9.2-9.9 24.3-.8 33.9s24.3 9.9 33.9 .8l176-168z"></svg>
                     <span>مشاهده محصولات</span>
                 </a>
@@ -693,10 +693,10 @@ v10H2z"/>
                 </div>
                 <span class = "r-sub text-[18px] text-gray-600 text-nowrap max-lg:text-[16px]">محصولات منتخب با بهترین کیفیت و قیمت مناسب</span>
             </div>
-            <div class="w-60 text-nowrap h-10 flex items-center justify-center gap-2 max-lg:self-center border-[#FBC830] border-3 rounded-full bg-white max-lg:mt-4">
+            <a href="{{route('product.index')}}" class="w-60 text-nowrap h-10 flex items-center justify-center gap-2 max-lg:self-center border-[#FBC830] border-3 rounded-full bg-white max-lg:mt-4">
                 <span>مشاهده همه محصولات</span>
                 <svg class = "size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/></svg>
-            </div>
+            </a>
         </div>
             {{-- Products Grid --}}
                 <div

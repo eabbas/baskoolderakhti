@@ -308,7 +308,7 @@
                 <div class="mt-5 mb-3">
                     <div class="w-full max-w-[340px] sm:max-w-[380px] md:max-w-[420px] transition-all duration-300 mb-5">
                         <div
-                            class="relative w-full rounded-2xl bg-gradient-to-br from-indigo-800 via-indigo-700 to-purple-800 p-5 sm:p-6 text-white shadow-2xl card-glow overflow-hidden transition hover:shadow-indigo-500/30 duration-300">
+                            class="relative w-full rounded-2xl bg-gradient-to-br from-[#a39e38] via-[#d2a021] to-[#000000] p-5 sm:p-6 text-white shadow-2xl card-glow overflow-hidden transition hover:shadow-indigo-500/30 duration-300">
                             <!-- محتوای کارت -->
                             <div class="relative z-10 h-full flex flex-col justify-between">
                                 <!-- ردیف بالا: لوگو و تراشه -->
