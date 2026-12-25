@@ -85,7 +85,7 @@
                 </div>
             </div>
         </div>
-
+        {{--
         <!-- ==================== بخش هیرو ==================== -->
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
 
@@ -172,6 +172,7 @@
                 </div>
             </div>
         </div>
+        --}}
 
         <!-- ==================== دکمه‌های عملیات ==================== -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 bg-white rounded-xl shadow-sm border border-gray-200 p-4">

@@ -102,7 +102,7 @@
                     <div class="md:col-span-2">
                         <input type="text" id="footerBrandName" name="footerBrandName"
                             value="{{ old('footerBrandName', $footerBrandName->meta_value ?? '') }}"
-                            placeholder="مثلا: کتاب فروشی طباطبایی"
+                            placeholder="مثلا: نام فروشگاه"
                             class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition">
                     </div>
                 </div>
@@ -111,7 +111,7 @@
                     <label for="footerBrandDescription" class="text-sm font-medium text-gray-700 md:pt-2.5">توضیح کوتاه</label>
                     <div class="md:col-span-2">
                         <textarea id="footerBrandDescription" name="footerBrandDescription" rows="3"
-                            placeholder="مثلا: با ما کتاب را جوری دیگر تجربه کنید"
+                            placeholder="مثلا: یه توضیح برای فرشگاهتان"
                             class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition resize-none">{{ old('footerBrandDescription', $footerBrandDescription->meta_value ?? '') }}</textarea>
                     </div>
                 </div>
@@ -300,7 +300,7 @@
                             </span>
                             <input type="text" id="footerPhone" name="footerPhone"
                                 value="{{ old('footerPhone', $footerPhone->meta_value ?? '') }}"
-                                placeholder="09371509497"
+                                placeholder="09123456789"
                                 class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-rose-500 focus:ring-4 focus:ring-rose-100 outline-none transition">
                         </div>
                     </div>
@@ -318,7 +318,7 @@
                             </span>
                             <input type="email" id="footerEmail" name="footerEmail"
                                 value="{{ old('footerEmail', $footerEmail->meta_value ?? '') }}"
-                                placeholder="shahkar@gmail.com" dir="ltr"
+                                placeholder="example@gmail.com" dir="ltr"
                                 class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-rose-500 focus:ring-4 focus:ring-rose-100 outline-none transition">
                         </div>
                     </div>
