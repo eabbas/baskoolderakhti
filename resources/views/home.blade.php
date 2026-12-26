@@ -70,7 +70,7 @@
     @endif
 
 
-    <div class="max-w-[21000px] min-w-[320px] relative ">
+    <div class="max-w-[21000px] min-w-[320px] relative">
         <div class="w-1/2 left-0 top-0 h-full absolute leaner z-10 max-lg:w-full max-lg:h-[530px]"></div>
         <div class="w-1/2 right-0 top-0 h-full absolute leaner-left z-10 max-lg:hidden"></div>
         <div class="w-11/12  mx-auto flex relative max-lg:flex-col justify-end max-lg:w-full">
@@ -1103,11 +1103,11 @@ v10H2z"/>
 
 
  
-<section class="w-11/12 mx-auto mt-10 ">
+    <section class="w-11/12 mx-auto mt-10 ">
 
-    <div class="w-full relative mt-10 overflow-hidden flex h-[400px] rounded-[15px] max-lg:hidden ">
-        <div class="w-[75%] rounded-[15px]   bg-[url('{{asset('/img/file_00000000151c82439a17a7e2cf35e05d.png')}}')] bg-center bg-cover"></div>
-        <div class=" flex flex-col  w-[700px] bg-[#002030] gap-3 rounded-[10px] p-12 justify-center bg items-end clip-path-3 absolute left-0">
+        <div class="w-full relative mt-10 overflow-hidden flex h-[400px] rounded-[15px] max-lg:hidden ">
+            <div class="w-[75%] rounded-[15px] bg-[url('{{asset('/img/file_00000000151c82439a17a7e2cf35e05d.png')}}')] bg-center bg-cover"></div>
+            <div class=" flex flex-col  w-[700px] bg-[#002030] gap-3 rounded-[10px] p-12 justify-center bg items-end clip-path-3 absolute left-0">
                 <div class="w-full flex flex-col  text-white  items-end gap-2">
                     <a href = "" class="w-[180px] text-[18px] h-[35px] flex items-center justify-center rounded-[30px] bg-[#F8C028] text-[#002030] " >محصولات پرطرفدار</a>   
                     <span class = "text-[30px]">ترازوهای فروشگاهی و صنعتی</span>
@@ -1135,7 +1135,8 @@ v10H2z"/>
             </a href = "">
         </div>
         <div class="r-mban w-full lg:hidden flex flex-col relative mb-30 overflow-hidden rounded-[15px] bg-[#F8C028]">
-            <div class="w-full h-[250px] rounded-[15px] first-page-img  bg-[url('{{asset('/img/scale_mobile_768x432-1.png')}}')] bg-center bg-cover z-20"></div>
+            <!-- <div class="w-full h-[250px] rounded-[15px] first-page-img  bg-[url('{{asset('/img/scale_mobile_768x432-1.png')}}')] bg-center bg-cover z-20"></div> -->
+            <div class="w-full h-[250px] rounded-[15px] first-page-img  bg-[url('{{asset('/img/file_00000000151c82439a17a7e2cf35e05d.png')}}')]  bg-center bg-cover z-20"></div>
             <!-- <div class="w-[100px] h-[120px] bg-[#F8C028] -skew-x-35 absolute z-20 bottom-0 -right-22"></div> -->
             <!-- <div class="w-[90px] h-[130px] bg-[#F8C028]  absolute -skew-x-35 top-60 -right-20"></div> -->
             <!-- <div class="w-full h-[8px] bg-[#F8C028] absolute -skew-y-6 top-92 max-lg:top-90"></div> -->
@@ -1163,10 +1164,10 @@ v10H2z"/>
 
         <section class="r-brands w-11/12 mx-auto max-lg:-mt-20">
             <div class="w-full  bg-[#0E2E48] border-1 border-slate-100 shadow-sm p-2 rounded-[15px]">
-                <div class="w-full flex justify-between items-center max-lg:flex-col  max-lg:justify-center ">
-                    <div class="flex flex-col   max-lg:w-full max-lg:items-center max-lg:justify-center gap-2">
+                <div class="w-full flex justify-between items-center max-lg:flex-col  max-lg:justify-center text-center">
+                    <div class="flex flex-col   max-lg:w-full max-lg:items-center max-lg:justify-center gap-2 ">
                         <div class="w-[120px] h-[30px] flex justify-center items-center rounded-[40px] text-white bg-[#F8C028] mr-5 max-lg:mr-0 ">
-                            <span class>بنردهای معتبر</span>
+                            <span class>برند های معتبر</span>
                         </div>
                         <span class = "r-bt text-right text-[35px] mb-3 text-white">برترین برندهای جهانی</span>
                         <span class = "ml-7 max-lg:ml-0 mb-3 lg:hidden text-white">با محصولات اصل و دارای گارانتی</span>
@@ -1177,14 +1178,19 @@ v10H2z"/>
                     <div class="w-[2%] flex items-center justify-center">    
                         <svg class = "size-6 fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M273 239c9.4 9.4 9.4 24.6 0 33.9L113 433c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l143-143L79 113c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L273 239z"/></svg>
                     </div>
-                    <div class="w-full flex gap-4  items-center justify-start bg-white  shadow-sm rounded-[5px] overflow-x-auto p-3">
-                    
-                     @foreach($brands as $brand)
-                        <div class="r-brand min-w-[13%] max-lg:min-w-[50%] bg-gray-50 rounded-[10px]">
-                            <img class = "w-[200px]" src="{{asset('/storage/' . $brand->logo_path)}}" alt="">
-                        </div>
-                    @endforeach
-                    </div>   
+<div class="w-full flex gap-4 items-center justify-start bg-white shadow-sm rounded-[5px] overflow-x-auto overflow-y-hidden p-3">
+
+    @foreach($brands as $brand)
+        <div class="r-brand shrink-0 w-[120px] h-[75px] flex items-center justify-center bg-gray-50 rounded-[10px] p-2">
+            <img
+                class="w-full h-full object-contain"
+                src="{{ asset('/storage/' . $brand->logo_path) }}"
+                alt="{{ $brand->name ?? 'برند' }}"
+            >
+        </div>
+    @endforeach
+
+</div> 
                     <div class="w-[2%] flex items-center justify-center">
                         <svg class = "size-6 fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"></svg>
                     </div>

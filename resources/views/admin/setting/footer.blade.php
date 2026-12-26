@@ -163,27 +163,33 @@
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-2">آیتم‌های لیست</label>
                     <div id="services-items" class="space-y-2">
-                        <!-- @foreach ($servicesItems as $index => $item)
-                        <div class="flex gap-2 items-center item-row">
-                            <span class="w-6 h-6 rounded-md bg-gray-100 text-gray-500 text-xs flex items-center justify-center shrink-0 drag-handle cursor-grab">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />
-                                </svg>
-                            </span>
-                            <input type="text" placeholder="عنوان" value="{{ $item['title'] ?? '' }}"
-                                data-field="title"
-                                class="flex-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none transition text-sm">
-                            <input type="text" placeholder="لینک" value="{{ $item['url'] ?? '#' }}" dir="ltr"
-                                data-field="url"
-                                class="flex-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none transition text-sm">
-                            <button type="button" onclick="removeItem(this)"
-                                class="w-9 h-9 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 transition flex items-center justify-center shrink-0">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                </svg>
-                            </button>
-                        </div>
-                        @endforeach -->
+                        @foreach ($footerServices as $index => $item)
+                            <div class="flex gap-2 items-center item-row">
+                                <span class="w-6 h-6 rounded-md bg-gray-100 text-gray-500 text-xs flex items-center justify-center shrink-0 drag-handle cursor-grab">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />
+                                    </svg>
+                                </span>
+
+                                <input type="text" placeholder="عنوان"
+                                    value="{{ $item->title ?? '' }}"
+                                    data-field="title"
+                                    class="flex-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none transition text-sm">
+
+                                <input type="text" placeholder="لینک"
+                                    value="{{ $item->url ?? '#' }}"
+                                    dir="ltr"
+                                    data-field="url"
+                                    class="flex-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none transition text-sm">
+
+                                <button type="button" onclick="removeItem(this)"
+                                    class="w-9 h-9 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 transition flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                </button>
+                            </div>
+                        @endforeach
                     </div>
                     <input type="hidden" name="footerServices" id="footerServicesInput">
                 </div>
@@ -237,17 +243,17 @@
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-2">آیتم‌های لیست</label>
                     <div id="categories-items" class="space-y-2">
-                        <!-- @foreach ($categoriesItems as $index => $item)
+                        @foreach ($footerCategories as $index => $item)
                         <div class="flex gap-2 items-center item-row">
                             <span class="w-6 h-6 rounded-md bg-gray-100 text-gray-500 text-xs flex items-center justify-center shrink-0 drag-handle cursor-grab">
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />
                                 </svg>
                             </span>
-                            <input type="text" placeholder="عنوان" value="{{ $item['title'] ?? '' }}"
+                            <input type="text" placeholder="عنوان" value="{{ $item->title ?? '' }}"
                                 data-field="title"
                                 class="flex-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-100 outline-none transition text-sm">
-                            <input type="text" placeholder="لینک" value="{{ $item['url'] ?? '#' }}" dir="ltr"
+                            <input type="text" placeholder="لینک" value="{{ $item->url ?? '#' }}" dir="ltr"
                                 data-field="url"
                                 class="flex-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-100 outline-none transition text-sm">
                             <button type="button" onclick="removeItem(this)"
@@ -257,7 +263,7 @@
                                 </svg>
                             </button>
                         </div>
-                        @endforeach -->
+                        @endforeach
                     </div>
                     <input type="hidden" name="footerCategories" id="footerCategoriesInput">
                 </div>
