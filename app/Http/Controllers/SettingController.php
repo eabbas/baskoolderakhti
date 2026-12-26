@@ -375,7 +375,7 @@ class SettingController extends Controller
         $footerServices = setting::where('meta_key', 'footerServices')->first();
         $footerCategories = setting::where('meta_key', 'footerCategories')->first();
         $categories = category::all();
-
+        // dd(json_decode($footerServices->meta_value));
         $setting = homeSetting::document();
         return view('admin.setting.footer', [
             'setting' => $setting,
@@ -397,8 +397,8 @@ class SettingController extends Controller
             'footerDesignerPhone' => $footerDesignerPhone,
             'categories' => $categories,
             'footerDesignerUrl' => $footerDesignerUrl,
-            'footerServices' => json_decode($footerServices),
-            'footerCategories' => json_decode($footerCategories),
+            'footerServices' => json_decode($footerServices->meta_value),
+            'footerCategories' => json_decode($footerCategories->meta_value),
         ]);
     }
 

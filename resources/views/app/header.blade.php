@@ -578,7 +578,7 @@ background: linear-gradient(271deg,rgba(3, 21, 34, 1) 30%, rgba(3, 21, 34, 0) 45
 
                 <!-- Logo -->
                 <a href="{{ route('home') }}"
-                   class="flex h-18 md:h-22 w-32 md:w-42 shrink-0 items-center justify-center mr-18 lg:mr-0">
+                   class="hidden lg:flex max-h-18 min-h-18 md:max-h-22 md:min-h-22 w-32 md:w-42 shrink-0 items-center justify-center mr-18 lg:mr-0">
                 
                     <img
                         src="{{ asset('storage/' . ( isset($setting['logo']) ? $setting['logo'] : 'default.png' )) }}"
@@ -684,7 +684,7 @@ background: linear-gradient(271deg,rgba(3, 21, 34, 1) 30%, rgba(3, 21, 34, 0) 45
             <div class="relative flex h-dvh w-2/3 translate-x-full flex-col items-center bg-white transition-all duration-300 ease-in-out" onclick="event.stopPropagation()">
                 <div class="flex h-20 w-11/12 items-center justify-center">
                     <a href="{{ route('home') }}" class="flex h-full w-2/3 items-center justify-center">
-                        <img src="{{asset('/img/file_00000000a0308243887edc3393ce8707.png')}}" alt="باسکول درختی" class="h-full w-full object-contain">
+                        <img src="{{ asset('storage/'.$setting['logo']) }}" alt="باسکول درختی" class="h-full w-full object-contain">
                     </a>
                     <button type="button" onclick="hamburger_menu('close')" class="absolute left-4 top-6 text-2xl" aria-label="بستن منو">×</button>
                 </div>
