@@ -473,6 +473,7 @@
                         <th class="py-3 px-4 font-medium">قیمت</th>
                         <th class="py-3 px-4 font-medium">تخفیف</th>
                         <th class="py-3 px-4 font-medium">تاریخ ایجاد</th>
+                        <th class="py-3 px-4 font-medium">تاریخ اعتبار</th>
                         <th class="py-3 px-4 font-medium w-32">عملیات</th>
                     </tr>
                 </thead>
@@ -522,6 +523,11 @@
                         </td>
                         @endif
                         <td class="py-3 px-4 pf-text-muted text-xs in-fa">{{ $pack->date }}</td>
+                        @if($pack->start_date!=null && $pack->end_date!=null)
+                            <td class="py-3 px-4 pf-text-muted text-xs in-fa"><span class='text-red-500'>از</span> {{ $pack->start_date}} <span class='text-red-500'>تا</span> {{ $pack->end_date}} </td>
+                        @else
+                            <td class="py-3 px-4 pf-text-muted text-xs in-fa"> نا معلوم </td>
+                        @endif
                         <td class="py-3 px-4">
                             <div class="flex items-center gap-1">
                                 <a href="{{ route('pack.single', $pack->id) }}" class="pf-action-view tooltip-wrapper relative p-2 rounded-lg">
@@ -612,6 +618,11 @@
                         </div>
 
                         <p class="text-xs pf-text-muted mt-2 in-fa">{{ $pack->date }}</p>
+                        @if($pack->start_date!=null && $pack->end_date!=null)
+                            اعتبار :<td class="py-3 px-4 pf-text-muted text-xs in-fa"><span class='text-red-500'>از</span> {{ $pack->start_date}} <span class='text-red-500'>تا</span> {{ $pack->end_date}} </td>
+                        @else
+                            اعتبار :<td class="py-3 px-4 pf-text-muted text-xs in-fa"> نا معلوم </td>
+                        @endif
                     </div>
                 </div>
             </div>

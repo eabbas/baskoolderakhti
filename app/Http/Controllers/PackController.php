@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use Hekmatinasser\Verta\Verta;
 
 class PackController extends Controller
 {
@@ -302,6 +303,7 @@ class PackController extends Controller
 
     public function store(Request $request)
     {
+        // dd($request->all());
         $this->normalizeNumbers($request);
 
         $validated = $this->validatePack($request);
@@ -335,6 +337,8 @@ class PackController extends Controller
                     'weight' => $validated['weight'] ?? 0,
                     'is_active' => $request->boolean('is_active') ? 1 : 0,
                     'show_in_home' => $request->boolean('show_in_home') ? 1 : 0,
+                    'start_date' => $request['start_date'] ?? null,
+                    'end_date' => $request['end_date'] ?? null,
                     'created_at' => now(),
                     'updated_at' => now(),
                 ]);
@@ -763,6 +767,8 @@ class PackController extends Controller
                 );
                 $pack->weight = $validated['weight'] ?? 0;
                 $pack->quantity = $request->quantity;
+                $pack->start_date = $request['start_date'] ?? null;
+                $pack->end_date = $request['end_date'] ?? null;
                 $pack->is_active = $request->boolean('is_active') ? 1 : 0;
                 $pack->show_in_home = $request->boolean('show_in_home') ? 1 : 0;
 
@@ -877,4 +883,35 @@ class PackController extends Controller
         $packs = pack::all();
         return view('user.pack.list', ['setting' => $setting, 'packs' => $packs]);
     }
+
+    public function checkAccess(pack $pack){
+        $access=true;
+        $startDate = str_replace(
+            ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'],
+            ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+            $pack->start_date
+        );
+
+        $endDate = str_replace(
+            ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'],
+            ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+            $pack->end_date
+        );
+        if($pack->start_date!=null && $pack->end_date!=null){
+
+            $startDate = Verta::parse($startDate);
+            $endDate = Verta::parse($endDate);
+            $today = Verta::now();
+            if (!$today->between($startDate, $endDate)) {
+                $access = false;
+                return response()->json([
+                    'access' => $access,
+                ]);
+            }
+        }
+        return response()->json([
+            'access' => $access,
+        ]);
+    }
+
 }

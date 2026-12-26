@@ -41,7 +41,7 @@
     }
 
     /* ===== کارت اصلی ===== */
-    .vafadar-form-card {
+    .derakhti-form-card {
         background: var(--ecommerce-surface);
         border: 1px solid var(--ecommerce-border);
         border-radius: 20px;
@@ -50,18 +50,18 @@
         overflow: hidden;
     }
 
-    .vafadar-form-card:hover {
+    .derakhti-form-card:hover {
         box-shadow: var(--ecommerce-shadow-md);
     }
 
     /* ===== هدر فرم ===== */
-    .vafadar-form-header {
+    .derakhti-form-header {
         background: var(--ecommerce-bg);
         border-bottom: 2px solid var(--ecommerce-border-light);
         padding: 18px 28px;
     }
 
-    .vafadar-form-header h2 {
+    .derakhti-form-header h2 {
         color: var(--ecommerce-text);
         font-size: 20px;
         font-weight: 700;
@@ -70,7 +70,7 @@
         gap: 10px;
     }
 
-    .vafadar-form-header .header-icon {
+    .derakhti-form-header .header-icon {
         width: 40px;
         height: 40px;
         background: var(--ecommerce-primary);
@@ -83,7 +83,7 @@
     }
 
     /* ===== فیلدها ===== */
-    .vafadar-label {
+    .derakhti-label {
         color: var(--ecommerce-text-secondary);
         font-size: 12px;
         font-weight: 600;
@@ -93,7 +93,7 @@
         transition: all 0.3s ease;
     }
 
-    .vafadar-input {
+    .derakhti-input {
         width: 100%;
         padding: 12px 16px;
         background: var(--ecommerce-bg);
@@ -105,23 +105,23 @@
         outline: none;
     }
 
-    .vafadar-input::placeholder {
+    .derakhti-input::placeholder {
         color: var(--ecommerce-text-placeholder);
         font-size: 12px;
     }
 
-    .vafadar-input:hover {
+    .derakhti-input:hover {
         border-color: var(--ecommerce-sage);
     }
 
-    .vafadar-input:focus {
+    .derakhti-input:focus {
         border-color: var(--ecommerce-primary);
         box-shadow: 0 0 0 4px var(--ecommerce-focus-ring);
         background: var(--ecommerce-surface);
     }
 
     /* ===== سلکت ===== */
-    .vafadar-select {
+    .derakhti-select {
         width: 100%;
         padding: 12px 16px;
         background: var(--ecommerce-bg);
@@ -138,11 +138,11 @@
         cursor: pointer;
     }
 
-    .vafadar-select:hover {
+    .derakhti-select:hover {
         border-color: var(--ecommerce-sage);
     }
 
-    .vafadar-select:focus {
+    .derakhti-select:focus {
         border-color: var(--ecommerce-primary);
         box-shadow: 0 0 0 4px var(--ecommerce-focus-ring);
         background: var(--ecommerce-surface);
@@ -423,7 +423,7 @@
     }
 
     /* ===== دکمه ثبت ===== */
-    .vafadar-btn {
+    .derakhti-btn {
         padding: 12px 32px;
         background: var(--ecommerce-primary);
         border: none;
@@ -440,18 +440,18 @@
         white-space: nowrap;
     }
 
-    .vafadar-btn:hover {
+    .derakhti-btn:hover {
         transform: translateY(-2px);
         box-shadow: 0 8px 24px rgba(76, 107, 98, 0.25);
         background: var(--ecommerce-primary-dark);
     }
 
-    .vafadar-btn:active {
+    .derakhti-btn:active {
         transform: translateY(0) scale(0.97);
     }
 
     /* ===== خطا ===== */
-    .vafadar-error {
+    .derakhti-error {
         color: var(--ecommerce-error);
         font-size: 12px;
         margin-top: 4px;
@@ -461,27 +461,27 @@
 
     /* ===== ریسپانسیو ===== */
     @media (max-width: 768px) {
-        .vafadar-form-grid {
+        .derakhti-form-grid {
             grid-template-columns: 1fr !important;
             gap: 16px !important;
         }
 
-        .vafadar-form-header h2 {
+        .derakhti-form-header h2 {
             font-size: 17px;
         }
 
-        .vafadar-btn {
+        .derakhti-btn {
             padding: 10px 24px;
             font-size: 13px;
         }
 
-        .vafadar-form-footer {
+        .derakhti-form-footer {
             flex-direction: column;
             align-items: stretch !important;
             gap: 12px !important;
         }
 
-        .vafadar-form-footer .vafadar-btn {
+        .derakhti-form-footer .derakhti-btn {
             width: 100%;
             justify-content: center;
         }
@@ -501,24 +501,24 @@
     }
 
     @media (max-width: 480px) {
-        .vafadar-form-header {
+        .derakhti-form-header {
             padding: 14px 16px;
         }
 
-        .vafadar-form-header h2 {
+        .derakhti-form-header h2 {
             font-size: 15px;
         }
 
-        .vafadar-form-body {
+        .derakhti-form-body {
             padding: 16px !important;
         }
 
-        .vafadar-input {
+        .derakhti-input {
             padding: 10px 14px;
             font-size: 12px;
         }
 
-        .vafadar-select {
+        .derakhti-select {
             padding: 10px 14px;
             font-size: 12px;
         }
@@ -633,10 +633,10 @@
 </style>
 
 <div class="w-full flex justify-center py-6">
-    <div class="w-full max-w-4xl vafadar-form-card">
+    <div class="w-full max-w-4xl derakhti-form-card">
 
         <!-- ===== هدر ===== -->
-        <div class="vafadar-form-header">
+        <div class="derakhti-form-header">
             <h2>
                 <span class="header-icon">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -650,26 +650,26 @@
         </div>
 
         <!-- ===== فرم ===== -->
-        <form action="{{route('discuntCode.store')}}" method="POST" id="form" class="vafadar-form-body p-6">
+        <form action="{{route('discuntCode.store')}}" method="POST" id="form" class="derakhti-form-body p-6">
             @csrf
 
             <!-- ===== گرید فیلدها ===== -->
-            <div class="vafadar-form-grid grid grid-cols-2 max-[420px]:flex max-[420px]:flex-col gap-6">
+            <div class="derakhti-form-grid grid grid-cols-2 max-[420px]:flex max-[420px]:flex-col gap-6">
 
                 <!-- عنوان -->
                 <div>
-                    <label class="vafadar-label" for="title">عنوان</label>
+                    <label class="derakhti-label" for="title">عنوان</label>
                     <input type="text" id="title" name="title"
                         placeholder="عنوان کد تخفیف را وارد کنید"
-                        value="{{ old('title') }}" class="vafadar-input">
+                        value="{{ old('title') }}" class="derakhti-input">
                     @error('title')
-                        <span class="vafadar-error">{{ $message }}</span>
+                        <span class="derakhti-error">{{ $message }}</span>
                     @enderror
                 </div>
 
                 {{-- مقدار تخفیف درصدی --}}
                 <div id="percentBox">
-                    <label class="vafadar-label" for="number">مقدار تخفیف</label>
+                    <label class="derakhti-label" for="number">مقدار تخفیف</label>
                     <div class="discount-value-row">
                         <input
                             type="number"
@@ -677,19 +677,19 @@
                             id="number"
                             value="{{ old('number') }}"
                             placeholder="مثلاً ۲۰"
-                            class="vafadar-input discount-value-input"
+                            class="derakhti-input discount-value-input"
                         >
                         <button type="button" class="discount-type-btn" data-discount-type="percent">درصدی</button>
                         <button type="button" class="discount-type-btn" data-discount-type="number">مبلغ ثابت</button>
                     </div>
                     @error('number')
-                        <span class="vafadar-error">{{ $message }}</span>
+                        <span class="derakhti-error">{{ $message }}</span>
                     @enderror
                 </div>
 
                 {{-- مقدار تخفیف مبلغ ثابت --}}
                 <div id="fixedBox" class="hidden">
-                    <label class="vafadar-label" for="price">مقدار تخفیف</label>
+                    <label class="derakhti-label" for="price">مقدار تخفیف</label>
                     <div class="discount-value-row">
                         <input
                             type="number"
@@ -697,14 +697,14 @@
                             id="price"
                             value="{{ old('price') }}"
                             placeholder="مبلغ تخفیف را وارد کنید"
-                            class="vafadar-input discount-value-input"
+                            class="derakhti-input discount-value-input"
                             disabled
                         >
                         <button type="button" class="discount-type-btn" data-discount-type="percent">درصدی</button>
                         <button type="button" class="discount-type-btn" data-discount-type="number">مبلغ ثابت</button>
                     </div>
                     @error('price')
-                        <span class="vafadar-error">{{ $message }}</span>
+                        <span class="derakhti-error">{{ $message }}</span>
                     @enderror
                 </div>
 
@@ -715,12 +715,12 @@
 
                 <!-- تاریخ شروع -->
                 <div>
-                    <label class="vafadar-label" for="start_date">تاریخ شروع اعتبار</label>
+                    <label class="derakhti-label" for="start_date">تاریخ شروع اعتبار</label>
                     <div class="relative">
                         <input type="text"
                             name="start_date"
                             id="start_date"
-                            class="vafadar-input"
+                            class="derakhti-input"
                             placeholder="انتخاب تاریخ شروع"
                             value="{{ old('start_date') }}"
                             autocomplete="off"
@@ -731,18 +731,18 @@
                         </span>
                     </div>
                     @error('start_date')
-                        <span class="vafadar-error">{{ $message }}</span>
+                        <span class="derakhti-error">{{ $message }}</span>
                     @enderror
                 </div>
 
                 <!-- تاریخ پایان -->
                 <div>
-                    <label class="vafadar-label" for="end_date">تاریخ پایان اعتبار</label>
+                    <label class="derakhti-label" for="end_date">تاریخ پایان اعتبار</label>
                     <div class="relative">
                         <input type="text"
                             name="end_date"
                             id="end_date"
-                            class="vafadar-input"
+                            class="derakhti-input"
                             placeholder="انتخاب تاریخ پایان"
                             value="{{ old('end_date') }}"
                             autocomplete="off"
@@ -753,24 +753,24 @@
                         </span>
                     </div>
                     @error('end_date')
-                        <span class="vafadar-error">{{ $message }}</span>
+                        <span class="derakhti-error">{{ $message }}</span>
                     @enderror
                 </div>
 
                 <!-- محدودیت استفاده -->
                 <div>
-                    <label class="vafadar-label" for="usage_limit">محدودیت تعداد استفاده</label>
+                    <label class="derakhti-label" for="usage_limit">محدودیت تعداد استفاده</label>
                     <input type="number" name="usage_limit" id="usage_limit"
-                        class="vafadar-input" placeholder="مثلاً 100"
+                        class="derakhti-input" placeholder="مثلاً 100"
                         value="{{ old('usage_limit') }}" min="1">
                     @error('usage_limit')
-                        <span class="vafadar-error">{{ $message }}</span>
+                        <span class="derakhti-error">{{ $message }}</span>
                     @enderror
                 </div>
 
                 {{-- کد تخفیف --}}
                 <div>
-                    <label class="vafadar-label" for="code">کد تخفیف</label>
+                    <label class="derakhti-label" for="code">کد تخفیف</label>
                     <div class="flex flex-row gap-1">
                         <input
                             type="text"
@@ -779,7 +779,7 @@
                             maxlength="5"
                             value="{{ old('code') }}"
                             placeholder="کد تخفیف را وارد کنید"
-                            class="vafadar-input w-8/12"
+                            class="derakhti-input w-8/12"
                             dir="ltr"
                         >
                         <button type="button"
@@ -791,13 +791,13 @@
                         </button>
                     </div>
                     @error('code')
-                        <span class="vafadar-error">{{ $message }}</span>
+                        <span class="derakhti-error">{{ $message }}</span>
                     @enderror
                 </div>
 
                 {{-- مزایای اضافی کد تخفیف --}}
                 <div class="col-span-2">
-                    <label class="vafadar-label">مزایای اضافی کد تخفیف</label>
+                    <label class="derakhti-label">مزایای اضافی کد تخفیف</label>
                     <div class="grid grid-cols-2 gap-4">
 
                         {{-- ارسال رایگان --}}
@@ -848,7 +848,7 @@
 
                 {{-- انتخاب محصولات --}}
                 <div data-picker="products">
-                    <label class="vafadar-label">انتخاب محصولات مشمول تخفیف</label>
+                    <label class="derakhti-label">انتخاب محصولات مشمول تخفیف</label>
                     <div class="picker-box">
                         <input type="text" class="picker-search" data-search placeholder="جستجو بین محصولات...">
                         <div class="picker-list" data-list>
@@ -879,13 +879,13 @@
                         <div class="picker-selected-items" data-selected></div>
                     </div>
                     @error('products')
-                        <span class="vafadar-error">{{ $message }}</span>
+                        <span class="derakhti-error">{{ $message }}</span>
                     @enderror
                 </div>
 
                 {{-- انتخاب کاربران --}}
                 <div data-picker="users">
-                    <label class="vafadar-label">انتخاب کاربران مشمول تخفیف</label>
+                    <label class="derakhti-label">انتخاب کاربران مشمول تخفیف</label>
                     <div class="picker-box">
                         <input type="text" class="picker-search" data-search placeholder="جستجو بین کاربران...">
                         <div class="picker-list" data-list>
@@ -916,13 +916,13 @@
                         <div class="picker-selected-items" data-selected></div>
                     </div>
                     @error('users')
-                        <span class="vafadar-error">{{ $message }}</span>
+                        <span class="derakhti-error">{{ $message }}</span>
                     @enderror
                 </div>
 
                 {{-- انتخاب دسته‌بندی‌ها --}}
                 <div data-picker="categories">
-                    <label class="vafadar-label">انتخاب دسته‌بندی‌های مشمول تخفیف</label>
+                    <label class="derakhti-label">انتخاب دسته‌بندی‌های مشمول تخفیف</label>
                     <div class="picker-box">
                         <input type="text" class="picker-search" data-search placeholder="جستجو بین دسته‌بندی‌ها...">
                         <div class="picker-list" data-list>
@@ -951,17 +951,17 @@
                         <div class="picker-selected-items" data-selected></div>
                     </div>
                     @error('categories')
-                        <span class="vafadar-error">{{ $message }}</span>
+                        <span class="derakhti-error">{{ $message }}</span>
                     @enderror
                 </div>
 
             </div>
 
             <!-- ===== فوتر ===== -->
-            <div class="vafadar-form-footer flex items-center justify-between mt-6 pt-6 border-t"
+            <div class="derakhti-form-footer flex items-center justify-between mt-6 pt-6 border-t"
                 style="border-color: var(--ecommerce-border-light);">
 
-                <button type="submit" class="vafadar-btn">
+                <button type="submit" class="derakhti-btn">
                     <span>ثبت کد تخفیف</span>
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2.5">

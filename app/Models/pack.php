@@ -17,6 +17,8 @@ class pack extends Model
         'is_active',
         'quantity',
         'show_in_home',
+        'start_date',
+        'end_date',
     ];
 
     public function gallery()
