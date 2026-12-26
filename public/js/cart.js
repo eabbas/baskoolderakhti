@@ -713,6 +713,17 @@ function restorePackButton(container) {
 
     const packIdAttr = escapeCartHtml(container.dataset.packId)
 
+    // خارج از بازه‌ی زمانی پک (نتیجه‌ی checkAccess)
+    if (container.dataset.unavailable === '1') {
+        container.innerHTML = `
+            <button type="button" disabled
+                data-pack-id="${packIdAttr}"
+                class="w-full px-2 py-3 min-h-12 h-full flex justify-center items-center rounded-xl bg-(--light-green-btn) opacity-50 cursor-not-allowed">
+                <span class="lg:text-sm text-[10px] text-(--primary-text-color) font-bold">پک در حال حاضر در دسترس نیست</span>
+            </button>`
+        return
+    }
+
     // اولویت: بدون قیمت ← استعلام قیمت | بدون موجودی ← ناموجود | وگرنه ← افزودن به سبد خرید
     if (packContainerHasNoPrice(container)) {
         container.innerHTML = getPriceInquiryLinkHtml('w-full px-2 py-3 min-h-12 h-full flex justify-center items-center rounded-xl bg-(--light-green-btn) text-(--primary-text-color) lg:text-sm text-[10px] cursor-pointer')
@@ -829,6 +840,15 @@ if (document.readyState === 'loading') {
     initPackButtons()
 }
 
+// بررسی بازه‌ی زمانی پک (start_date و end_date) از سرور
+function checkAccess(packId) {
+    return $.ajax({
+        url: api + 'pack/checkAccess/' + packId,
+        type: 'GET',
+        dataType: 'json'
+    })
+}
+
 function addPackToCart(btn) {
     const container = btn.closest('.addPackToCartBtn')
     if (!container) return
@@ -853,6 +873,24 @@ function addPackToCart(btn) {
     btn.removeAttribute('onclick')
     btn.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-(--primary-text-color) rounded-full animate-spin"></div>`
 
+    checkAccess(packId).then(function (result) {
+        if (!result.access) {
+            document.querySelectorAll('.addPackToCartBtn').forEach(el => {
+                if (String(el.dataset.packId) !== String(packId)) return
+                el.dataset.unavailable = '1'
+                restorePackButton(el)
+            })
+            return
+        }
+
+        fetchPackAndAddToCart(container, packId)
+    }, function () {
+        restorePackButton(container)
+        console.log('failed to check pack access')
+    })
+}
+
+function fetchPackAndAddToCart(container, packId) {
     $.ajax({
         url: api + 'findPack/' + packId,
         type: 'GET',

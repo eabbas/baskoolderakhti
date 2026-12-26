@@ -49,3 +49,4 @@ Route::post('/cities', [CartsController::class, 'showCities']);
 
 Route::post('/contact/sendCode', [ContactUsController::class, 'sendCode']);
 Route::post('/contact/checkCode', [ContactUsController::class, 'checkCode']);
+Route::get('pack/checkAccess/{pack}', [PackController::class, 'checkAccess']);
