@@ -3,10 +3,15 @@
 namespace App\classes;
 use App\Models\setting;
 use App\Models\staticUser;
+use App\Models\product;
+use App\Models\pack;
+use App\Models\ProductFeatureValue;
 use Log;
+use Hekmatinasser\Verta\Verta;
 
 class homeSetting{
     public static function all(){
+        self::checkThirdPrices();
         $setting = [];
         $logo = setting::where('meta_key', 'logo')->first();
         $heroBanner = setting::where('meta_key', 'heroBanner')->first();
@@ -268,6 +273,7 @@ class homeSetting{
         return $setting;
     }
     public static function document(){
+        self::checkThirdPrices();
         $setting = [];
         $logo = setting::where('meta_key', 'logo')->first();
 
@@ -356,6 +362,92 @@ class homeSetting{
         return $setting;
     }
     public static function staticUsers(){
+        self::checkThirdPrices();
         return staticUser::all();
     } 
+    public static function checkThirdPrices(){
+        $products=product::whereNotNull('third_price')->get();
+        $packs=pack::whereNotNull('third_price')->get();
+        $features=ProductFeatureValue::whereNotNull('third_price')->get();
+        // dd($products, $packs, $features);
+
+        $today = Verta::now();
+        foreach ($products as $product) {
+            $startDate = str_replace(
+                ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'],
+                ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+                $product->thirdPrice_startDate
+            );
+    
+            $endDate = str_replace(
+                ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'],
+                ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+                $product->thirdPrice_endDate
+            );
+    
+            if($product->thirdPrice_startDate!=null && $product->thirdPrice_endDate!=null){
+                $startDate = Verta::parse($startDate);
+                $endDate = Verta::parse($endDate);
+                if (!$today->between($startDate, $endDate)) {
+                    $product->third_price=null;
+                    $product->thirdPrice_startDate=null;
+                    $product->thirdPrice_endDate=null;
+                    $product->save();
+                    // dd($product);
+                }
+            }
+            
+        }
+        foreach ($packs as $pack) {
+            $startDate = str_replace(
+                ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'],
+                ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+                $pack->thirdPrice_startDate
+            );
+    
+            $endDate = str_replace(
+                ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'],
+                ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+                $pack->thirdPrice_endDate
+            );
+    
+            if($pack->thirdPrice_startDate!=null && $pack->thirdPrice_endDate!=null){
+                $startDate = Verta::parse($startDate);
+                $endDate = Verta::parse($endDate);
+                if (!$today->between($startDate, $endDate)) {
+                    $pack->third_price=null;
+                    $pack->thirdPrice_startDate=null;
+                    $pack->thirdPrice_endDate=null;
+                    $pack->save();
+                }
+            }
+            
+        }
+        foreach ($features as $feature) {
+            $startDate = str_replace(
+                ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'],
+                ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+                $feature->thirdPrice_startDate
+            );
+    
+            $endDate = str_replace(
+                ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'],
+                ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+                $feature->thirdPrice_endDate
+            );
+    
+            if($feature->thirdPrice_startDate!=null && $feature->thirdPrice_endDate!=null){
+                $startDate = Verta::parse($startDate);
+                $endDate = Verta::parse($endDate);
+                if (!$today->between($startDate, $endDate)) {
+                    $feature->third_price=null;
+                    $feature->thirdPrice_startDate=null;
+                    $feature->thirdPrice_endDate=null;
+                    $feature->save();
+                }
+            }
+        }
+        // dd($products, $packs, $features);
+    }
+
 }
