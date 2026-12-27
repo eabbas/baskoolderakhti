@@ -14,6 +14,10 @@
     $oldVariants     = old('product_variants');
     $checkedVariants = $oldVariants !== null ? \Illuminate\Support\Arr::flatten($oldVariants) : $selectedVariants;
 @endphp
+   <!-- CDN تاریخ شمسی -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/css/persian-datepicker.min.css">
+<script src="https://cdn.jsdelivr.net/npm/persian-date@1.1.0/dist/persian-date.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/js/persian-datepicker.min.js"></script>
 
 <style>
     /* ===== پالت رنگی Ecommerce ===== */
@@ -784,6 +788,124 @@
     }
     .picker-chip .variant-part { padding: 1px 7px; font-size: 10px; }
     .picker-chip .color-swatch { width: 14px; height: 14px; min-width: 14px; }
+
+
+
+        /* تاریخ شروع و پایان */
+        /* =====================================================
+
+
+        /* =====================================================
+        متغیرهای رنگی مورد نیاز
+        ===================================================== */
+        :root {
+            --ecommerce-primary: #4C6B62;
+            --ecommerce-sage: #95ADA2;
+            --ecommerce-bg: #f8f9fb;
+            --ecommerce-surface: #FFFFFF;
+            --ecommerce-border-input: #E8E3DA;
+            --ecommerce-text-secondary: #465F56;
+            --ecommerce-text-placeholder: #A6ADA6;
+            --ecommerce-focus-ring: rgba(76, 107, 98, .12);
+            --ecommerce-error: #D96F7D;
+        }
+
+        /* =====================================================
+        لیبل تاریخ شروع / پایان
+        ===================================================== */
+        .derakhti-label {
+            color: var(--ecommerce-text-secondary);
+            font-size: 11px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+            padding-right: 4px;
+            transition: all 0.3s ease;
+        }
+
+        /* =====================================================
+        اینپوت تاریخ شروع / پایان
+        ===================================================== */
+        .derakhti-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--ecommerce-bg);
+            border: 1.5px solid var(--ecommerce-border-input);
+            border-radius: 12px;
+            color: var(--ecommerce-text-secondary);
+            font-size: 13px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .derakhti-input::placeholder {
+            color: var(--ecommerce-text-placeholder);
+            font-size: 12px;
+        }
+
+        .derakhti-input:hover {
+            border-color: var(--ecommerce-sage);
+        }
+
+        .derakhti-input:focus {
+            border-color: var(--ecommerce-primary);
+            box-shadow: 0 0 0 4px var(--ecommerce-focus-ring);
+            background: var(--ecommerce-surface);
+        }
+
+        /* =====================================================
+        آیکون تقویم داخل اینپوت
+        ===================================================== */
+        .date-input-wrapper {
+            position: relative;
+        }
+
+        .date-input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: var(--ecommerce-primary);
+        }
+
+        /* =====================================================
+        خطای اعتبارسنجی
+        ===================================================== */
+        .derakhti-error {
+            color: var(--ecommerce-error);
+            font-size: 12px;
+            margin-top: 4px;
+            display: block;
+            padding-right: 4px;
+        }
+
+        /* =====================================================
+        گرید فرم
+        ===================================================== */
+        .derakhti-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        /* =====================================================
+        ریسپانسیو
+        ===================================================== */
+        @media (max-width: 768px) {
+            .derakhti-form-grid {
+                grid-template-columns: 1fr !important;
+                gap: 16px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .derakhti-input {
+                padding: 10px 14px;
+                font-size: 12px;
+            }
+        }
+
 </style>
 
 <div class="w-full flex justify-center py-6">
@@ -882,6 +1004,49 @@
                             </select>
                         </div>
                     </div>
+                    <!-- تاریخ شروع -->
+                     <div class='flex gap-2 w-full mb-5'>
+                         <div class='w-full'>
+                             <label class="derakhti-label" for="start_date">تاریخ شروع اعتبار</label>
+                             <div class="date-input-wrapper">
+                                 <input type="text"
+                                     name="start_date"
+                                     id="start_date"
+                                     class="derakhti-input"
+                                     placeholder="انتخاب تاریخ شروع"
+                                     value="{{ old('start_date') }}"
+                                     autocomplete="off"
+                                     >
+                                 <span class="date-input-icon">
+                                     <i class="fa fa-calendar-alt"></i>
+                                 </span>
+                             </div>
+                             @error('start_date')
+                                 <span class="derakhti-error">{{ $message }}</span>
+                             @enderror
+                         </div>
+     
+                         <!-- تاریخ پایان -->
+                         <div class='w-full'>
+                             <label class="derakhti-label" for="end_date">تاریخ پایان اعتبار</label>
+                             <div class="date-input-wrapper">
+                                 <input type="text"
+                                     name="end_date"
+                                     id="end_date"
+                                     class="derakhti-input"
+                                     placeholder="انتخاب تاریخ پایان"
+                                     value="{{ old('end_date') }}"
+                                     autocomplete="off"
+                                     >
+                                 <span class="date-input-icon">
+                                     <i class="fa fa-calendar-alt"></i>
+                                 </span>
+                             </div>
+                             @error('end_date')
+                                 <span class="derakhti-error">{{ $message }}</span>
+                             @enderror
+                         </div>
+                     </div>
 
                     <input type="search" id="discountProductSearch" class="picker-search"
                         placeholder="جستجوی محصول، ترکیب یا پک بر اساس نام..." autocomplete="off">
@@ -907,6 +1072,8 @@
                                             'search'   => mb_strtolower(collect($next)->map(fn ($p) => $p['feature'] . ' ' . $p['name'] . ' ' . $p['label'])->implode(' ')),
                                             'original' => (float) ($value['original_price'] ?? 0),
                                             'third'    => $value['third_price'] ?? null,
+                                            'start_date' => $value['thirdPrice_startDate'] ?? $value['thridPrice_startDate'] ?? null,
+                                            'end_date'   => $value['thirdPrice_endDate'] ?? null,
                                         ];
                                     }
                                 }
@@ -930,6 +1097,17 @@
                                         <span class="picker-title">{{ $product->title }}</span>
                                         @if($product->third_price !== null)
                                             <small class="picker-special-badge">ویژه فعلی: {{ number_format((float) $product->third_price) }}</small>
+                                        @endif
+                                        @php
+                                            $productStartDate = $product->thirdPrice_startDate ?? $product->thridPrice_startDate ?? null;
+                                            $productEndDate = $product->thirdPrice_endDate ?? null;
+                                        @endphp
+                                        @if($productStartDate || $productEndDate)
+                                            <small class="picker-extra-info">
+                                                @if($productStartDate) شروع: {{ $productStartDate }} @endif
+                                                @if($productStartDate && $productEndDate) | @endif
+                                                @if($productEndDate) پایان: {{ $productEndDate }} @endif
+                                            </small>
                                         @endif
                                         <small class="picker-extra-info">محصول ساده | {{ number_format((float)($product->primary_price ?? 0)) }} تومان</small>
                                     </label>
@@ -965,6 +1143,13 @@
                                                 @if($variant['third'] !== null)
                                                     <small class="picker-special-badge">ویژه فعلی: {{ number_format((float) $variant['third']) }}</small>
                                                 @endif
+                                                @if(!empty($variant['start_date']) || !empty($variant['end_date']))
+                                                    <small class="picker-extra-info">
+                                                        @if(!empty($variant['start_date'])) شروع: {{ $variant['start_date'] }} @endif
+                                                        @if(!empty($variant['start_date']) && !empty($variant['end_date'])) | @endif
+                                                        @if(!empty($variant['end_date'])) پایان: {{ $variant['end_date'] }} @endif
+                                                    </small>
+                                                @endif
                                                 <small class="picker-extra-info">{{ number_format($variant['original']) }} تومان</small>
                                             </label>
                                         @endforeach
@@ -981,6 +1166,17 @@
                                 <span class="picker-title">{{ $pack->title }}</span>
                                 @if($pack->third_price !== null)
                                     <small class="picker-special-badge">ویژه فعلی: {{ number_format((float) $pack->third_price) }}</small>
+                                @endif
+                                @php
+                                    $packStartDate = $pack->thirdPrice_startDate ?? $pack->thridPrice_startDate ?? null;
+                                    $packEndDate = $pack->thirdPrice_endDate ?? null;
+                                @endphp
+                                @if($packStartDate || $packEndDate)
+                                    <small class="picker-extra-info">
+                                        @if($packStartDate) شروع: {{ $packStartDate }} @endif
+                                        @if($packStartDate && $packEndDate) | @endif
+                                        @if($packEndDate) پایان: {{ $packEndDate }} @endif
+                                    </small>
                                 @endif
                                 <small class="picker-extra-info">پک محصول | {{ number_format((float)($pack->primary_price ?? 0)) }} تومان</small>
                             </label>
@@ -1243,7 +1439,51 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 });
+$(document).ready(function () {
 
+    $('#start_date').pDatepicker({
+        format: 'YYYY/MM/DD',
+        initialValue: false,
+        autoClose: true,
+        observer: true,
+        calendarType: 'persian',
+        calendar: {
+            persian: {
+                locale: 'fa'
+            }
+        },
+        toolbox: {
+            calendarSwitch: {
+                enabled: false
+            }
+        },
+        navigator: {
+            enabled: true
+        }
+    });
+
+    $('#end_date').pDatepicker({
+        format: 'YYYY/MM/DD',
+        initialValue: false,
+        autoClose: true,
+        observer: true,
+        calendarType: 'persian',
+        calendar: {
+            persian: {
+                locale: 'fa'
+            }
+        },
+        toolbox: {
+            calendarSwitch: {
+                enabled: false
+            }
+        },
+        navigator: {
+            enabled: true
+        }
+    });
+
+});
 </script>
 
 @endsection

@@ -19,6 +19,8 @@ class pack extends Model
         'show_in_home',
         'start_date',
         'end_date',
+        'thirdPrice_startDate',
+        'thirdPrice_endDate',
     ];
 
     public function gallery()

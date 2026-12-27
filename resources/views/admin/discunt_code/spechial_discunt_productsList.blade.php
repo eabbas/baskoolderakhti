@@ -412,6 +412,20 @@
                                             <div class="col-span-5 min-w-0">
                                                 <p class="truncate text-sm font-bold pf-text">{{ $product->title }}</p>
                                                 <p class="mt-0.5 text-[11px] pf-text-muted">محصول ساده</p>
+                                                @php
+                                                $specialStartDate = $product->thirdPrice_startDate ?? $product->thridPrice_startDate ?? null;
+                                                $specialEndDate = $product->thirdPrice_endDate ?? null;
+                                            @endphp
+                                            @if($specialStartDate || $specialEndDate)
+                                                <div class="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[10px] pf-text-muted">
+                                                    @if($specialStartDate)
+                                                        <span>شروع: {{ $specialStartDate }}</span>
+                                                    @endif
+                                                    @if($specialEndDate)
+                                                        <span>پایان: {{ $specialEndDate }}</span>
+                                                    @endif
+                                                </div>
+                                            @endif
                                             </div>
                                             <div class="col-span-2 text-center text-xs tabular-nums pf-text-muted">{{ $product->id }}</div>
                                             <div class="col-span-4 text-center">
@@ -460,6 +474,20 @@
                                             <div class="col-span-4 min-w-0">
                                                 <p class="truncate text-sm font-bold pf-text">{{ $variant->product_title }}</p>
                                                 <p class="mt-0.5 text-[11px] pf-text-muted">محصول متغیر</p>
+                                                @php
+                                                $specialStartDate = $variant->thirdPrice_startDate ?? $variant->thridPrice_startDate ?? null;
+                                                $specialEndDate = $variant->thirdPrice_endDate ?? null;
+                                            @endphp
+                                            @if($specialStartDate || $specialEndDate)
+                                                <div class="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[10px] pf-text-muted">
+                                                    @if($specialStartDate)
+                                                        <span>شروع: {{ $specialStartDate }}</span>
+                                                    @endif
+                                                    @if($specialEndDate)
+                                                        <span>پایان: {{ $specialEndDate }}</span>
+                                                    @endif
+                                                </div>
+                                            @endif
                                             </div>
                                             <div class="col-span-3 min-w-0">
                                                 <p class="truncate text-sm pf-text-secondary">{{ $variant->name }}</p>
@@ -510,6 +538,20 @@
                                             <div class="col-span-5 min-w-0">
                                                 <p class="truncate text-sm font-bold pf-text">{{ $pack->title }}</p>
                                                 <p class="mt-0.5 text-[11px] pf-text-muted">پک</p>
+                                                @php
+                                                $specialStartDate = $pack->thirdPrice_startDate ?? $pack->thridPrice_startDate ?? null;
+                                                $specialEndDate = $pack->thirdPrice_endDate ?? null;
+                                            @endphp
+                                            @if($specialStartDate || $specialEndDate)
+                                                <div class="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[10px] pf-text-muted">
+                                                    @if($specialStartDate)
+                                                        <span>شروع: {{ $specialStartDate }}</span>
+                                                    @endif
+                                                    @if($specialEndDate)
+                                                        <span>پایان: {{ $specialEndDate }}</span>
+                                                    @endif
+                                                </div>
+                                            @endif
                                             </div>
                                             <div class="col-span-2 text-center text-xs tabular-nums pf-text-muted">{{ $pack->id }}</div>
                                             <div class="col-span-4 text-center">

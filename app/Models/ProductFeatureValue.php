@@ -18,6 +18,8 @@ class ProductFeatureValue extends Model
         'is_default',
         'sort_order',
         'weight',
+        'thirdPrice_startDate',
+        'thirdPrice_endDate',
     ];
 
     protected $casts = [

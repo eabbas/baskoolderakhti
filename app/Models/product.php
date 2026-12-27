@@ -16,6 +16,8 @@ class product extends Model
         'count',
         'show_in_home',
         'weight',
+        'thirdPrice_startDate',
+        'thirdPrice_endDate',
     ];
 
     public function media()
