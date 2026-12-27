@@ -784,6 +784,10 @@ class DiscuntCodeController extends Controller
         $rules = [
             'discunt_type' => 'required|in:number,percent',
 
+            // تاریخ اعتبار قیمت ویژه؛ تاریخ‌های شمسی فرم به‌صورت رشته ذخیره می‌شوند
+            'start_date' => 'nullable|string',
+            'end_date'   => 'nullable|string',
+
             'products'   => 'nullable|array',
             'products.*' => 'required|exists:products,id',
 
@@ -856,12 +860,29 @@ class DiscuntCodeController extends Controller
         $applied = 0;
         $skipped = 0;
 
+        // اگر تاریخ در فرم انتخاب نشده باشد، مقدار آن null ذخیره می‌شود.
+        $dateData = [
+            'thirdPrice_startDate' => $data['start_date'] ?? null,
+            'thirdPrice_endDate'   => $data['end_date'] ?? null,
+        ];
+
         // محصولات ساده (مبنا: primary_price)
         $productIds = $data['products'] ?? [];
         if ($productIds) {
             foreach (product::whereIn('id', $productIds)->get() as $item) {
                 $price = $this->calcSpecialPrice($item->primary_price, $data);
-                if ($price === null) { $skipped++; continue; }
+
+                // تاریخ‌ها برای تمام موارد انتخاب‌شده ذخیره می‌شوند؛
+                // حتی اگر قیمت اصلی معتبر نباشد و قیمت ویژه محاسبه نشود.
+                $item->thirdPrice_startDate = $dateData['thirdPrice_startDate'];
+                $item->thirdPrice_endDate = $dateData['thirdPrice_endDate'];
+
+                if ($price === null) {
+                    $item->save();
+                    $skipped++;
+                    continue;
+                }
+
                 $item->third_price = $price;
                 $item->save();
                 $applied++;
@@ -873,8 +894,21 @@ class DiscuntCodeController extends Controller
         if ($variantIds) {
             foreach (DB::table('product_feature_values')->whereIn('id', $variantIds)->get() as $row) {
                 $price = $this->calcSpecialPrice($row->original_price, $data);
-                if ($price === null) { $skipped++; continue; }
-                DB::table('product_feature_values')->where('id', $row->id)->update(['third_price' => $price]);
+
+                $updateData = $dateData;
+                if ($price !== null) {
+                    $updateData['third_price'] = $price;
+                }
+
+                DB::table('product_feature_values')
+                    ->where('id', $row->id)
+                    ->update($updateData);
+
+                if ($price === null) {
+                    $skipped++;
+                    continue;
+                }
+
                 $applied++;
             }
         }
@@ -884,7 +918,16 @@ class DiscuntCodeController extends Controller
         if ($packIds) {
             foreach (pack::whereIn('id', $packIds)->get() as $item) {
                 $price = $this->calcSpecialPrice($item->primary_price, $data);
-                if ($price === null) { $skipped++; continue; }
+
+                $item->thirdPrice_startDate = $dateData['thirdPrice_startDate'];
+                $item->thirdPrice_endDate = $dateData['thirdPrice_endDate'];
+
+                if ($price === null) {
+                    $item->save();
+                    $skipped++;
+                    continue;
+                }
+
                 $item->third_price = $price;
                 $item->save();
                 $applied++;
@@ -1016,16 +1059,28 @@ class DiscuntCodeController extends Controller
                 product::whereNotNull('third_price')
                     ->whereNotIn('id', $this->variableProductIds())
                     ->whereNotIn('id', $keepProducts)
-                    ->update(['third_price' => null]);
+                    ->update([
+                        'third_price' => null,
+                        'thirdPrice_startDate' => null,
+                        'thirdPrice_endDate' => null,
+                    ]);
 
                 $this->leafValuesQuery()
                     ->whereNotNull('third_price')
                     ->whereNotIn('id', $keepVariants)
-                    ->update(['third_price' => null]);
+                    ->update([
+                        'third_price' => null,
+                        'thirdPrice_startDate' => null,
+                        'thirdPrice_endDate' => null,
+                    ]);
 
                 pack::whereNotNull('third_price')
                     ->whereNotIn('id', $keepPacks)
-                    ->update(['third_price' => null]);
+                    ->update([
+                        'third_price' => null,
+                        'thirdPrice_startDate' => null,
+                        'thirdPrice_endDate' => null,
+                    ]);
 
                 return $this->applySpecialPrices($validate);
             });
@@ -1104,7 +1159,9 @@ class DiscuntCodeController extends Controller
                     ->whereNotNull('third_price')
                     ->whereNotIn('id', $this->variableProductIds())
                     ->update([
-                        'third_price' => null
+                        'third_price' => null,
+                        'thirdPrice_startDate' => null,
+                        'thirdPrice_endDate' => null,
                     ]);
             }
 
@@ -1115,7 +1172,9 @@ class DiscuntCodeController extends Controller
                     ->whereIn('product_feature_values.id', $variantIds)
                     ->whereNotNull('product_feature_values.third_price')
                     ->update([
-                        'third_price' => null
+                        'third_price' => null,
+                        'thirdPrice_startDate' => null,
+                        'thirdPrice_endDate' => null,
                     ]);
             }
 
@@ -1125,7 +1184,9 @@ class DiscuntCodeController extends Controller
                 $deletedPacks = pack::whereIn('id', $packIds)
                     ->whereNotNull('third_price')
                     ->update([
-                        'third_price' => null
+                        'third_price' => null,
+                        'thirdPrice_startDate' => null,
+                        'thirdPrice_endDate' => null,
                     ]);
             }
         });
