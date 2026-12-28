@@ -18,6 +18,7 @@ use App\Models\pack;
 use App\Models\address;
 use App\Models\order;
 use App\Models\cart;
+use App\Models\discount_code_user_usages;
 use App\Models\advertisement;
 use App\Models\referralCode;
 use App\Models\product_labels;
@@ -113,6 +114,7 @@ class DiscuntCodeController extends Controller
             'discunt_value'=>$value,
             'is_active'=>$request['is_active'] ?? 0,
             'free_shipping'=>$request['free_shipping'] ?? 0,
+            'user_usage_limit'=>$request['user_usage_limit'] ?? 0,
             'usage_limit'=>$request['usage_limit'] ?? null,
             'start_date'=>$request['start_date'] ?? null,
             'end_date'=>$request['end_date'] ?? null,
@@ -234,6 +236,7 @@ class DiscuntCodeController extends Controller
         $discuntCode->discunt_type = $request['discunt_type'];
         $discuntCode->discunt_value = $value;
         $discuntCode->is_active = $request['is_active'] ?? 0;
+        $discuntCode->user_usage_limit=$request['user_usage_limit'] ?? 0;
         $discuntCode->free_shipping = $request['free_shipping'] ?? 0;
         $discuntCode->usage_limit = $request['usage_limit'] ?? null;
         $discuntCode->start_date = $request['start_date'] ?? null;
@@ -425,37 +428,54 @@ class DiscuntCodeController extends Controller
     //     return response()->json(['access'=>$access , 'discuntCode'=>$code]);
     // }
 
-    public function checkCode(Request $request){
-        $code = discunt_code::where('code', $request->code)->first();
+public function checkCode(Request $request){
 
-        if (!$code) {
-            return response()->json([
-                'access' => 'Unavailable',
-                'discuntCode' => null
-            ]);
-        }
+    $code = discunt_code::where('code', $request->code)->first();
 
-        $startDate = str_replace(
-            ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'],
-            ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
-            $code->start_date
-        );
+    if (!$code) {
+        return response()->json([
+            'access' => 'Unavailable',
+            'discuntCode' => null
+        ]);
+    }
 
-        $endDate = str_replace(
-            ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'],
-            ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
-            $code->end_date
-        );
+    $startDate = str_replace(
+        ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'],
+        ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+        $code->start_date
+    );
 
+    $endDate = str_replace(
+        ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'],
+        ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+        $code->end_date
+    );
 
-        $code->products;
-        $code->users;
-        $code->categories;
+    $code->products;
+    $code->users;
+    $code->categories;
 
-        $user = Auth::user();
-        $access = true;
+    $user = Auth::user();
+    $access = true;
 
-        if ($code->is_active != 1) {
+    // بررسی فعال بودن کد تخفیف
+    if ($code->is_active != 1) {
+        $access = false;
+
+        return response()->json([
+            'access' => $access,
+            'discuntCode' => $code
+        ]);
+    }
+
+    // بررسی تاریخ شروع و پایان
+    if ($code->start_date != null && $code->end_date != null) {
+
+        $startDate = Verta::parse($startDate);
+        $endDate = Verta::parse($endDate);
+        $today = Verta::now();
+
+        if (!$today->between($startDate, $endDate)) {
             $access = false;
 
             return response()->json([
@@ -463,105 +483,92 @@ class DiscuntCodeController extends Controller
                 'discuntCode' => $code
             ]);
         }
-        if($code->start_date!=null & $code->end_date!=null){
+    }
 
-            $startDate = Verta::parse($startDate);
-            $endDate = Verta::parse($endDate);
-            $today = Verta::now();
-            if (!$today->between($startDate, $endDate)) {
+    // بررسی تعداد کل استفاده از کد تخفیف
+    if ($code->usage_limit !== null && $code->usage_limit <= 0) {
+        $access = false;
+
+        return response()->json([
+            'access' => $access,
+            'discuntCode' => $code
+        ]);
+    }
+
+    // بررسی تعداد دفعات استفاده هر کاربر
+    if ($code->user_usage_limit !== null) {
+
+        if ($code->user_usage_limit <= 0) {
+            $access = false;
+
+            return response()->json([
+                'access' => $access,
+                'discuntCode' => $code
+            ]);
+        }
+
+        if (Auth::check()) {
+
+            $usage = discount_code_user_usages::where('phoneNumber', $user->phoneNumber)
+                ->where('discunt_code_id', $code->id)
+                ->first();
+
+            $usedCount = $usage ? $usage->user_usage_count : 0;
+
+            if ($usedCount >= $code->user_usage_limit) {
                 $access = false;
-    
+
                 return response()->json([
                     'access' => $access,
                     'discuntCode' => $code
                 ]);
             }
         }
-        if ($code->usage_limit ==0) {
-            $access = false;
+    }
 
-            return response()->json([
-                'access' => $access,
-                'discuntCode' => $code
-            ]);
-        }
-        if ($code->usage_limit === null || $code->usage_limit > 0) {
-            $access = true;
-        }
+    // بررسی محدودیت کاربران، محصولات و دسته بندی ها
+    if (
+        count($code->products) > 0 ||
+        count($code->users) > 0 ||
+        count($code->categories) > 0
+    ) {
 
-        if ( count($code->products) > 0 || count($code->users) > 0 || count($code->categories) > 0 ) {
+        $users = $code->users->pluck('id')->toArray();
+        $products = $code->products->pluck('id')->toArray();
+        $categories = $code->categories->pluck('id')->toArray();
 
-            $users = $code->users->pluck('id')->toArray();
-            $products = $code->products->pluck('id')->toArray();
-            $categories = $code->categories->pluck('id')->toArray();
+        $access = false;
 
-            if (Auth::check()) {
+        if (Auth::check()) {
 
-                if (in_array(Auth::id(), $users)) {
-                    $access = true;
+            // بررسی مجاز بودن کاربر
+            if (in_array(Auth::id(), $users)) {
+                $access = true;
 
-                    return response()->json([
-                        'access' => $access,
-                        'discuntCode' => $code
-                    ]);
-                }
-
-                $user->load([
-                    'carts' => function ($query) {
-                        $query->whereNull('order_id');
-                    }
+                return response()->json([
+                    'access' => $access,
+                    'discuntCode' => $code
                 ]);
+            }
 
-                foreach ($user->carts as $cart) {
-
-                    $product = product::find($cart->product_id);
-
-                    if ($product) {
-                        if (count($product->categories) > 0) {
-    
-                            $pro_cats_id = $product->categories->pluck('id')->toArray();
-    
-                            foreach ($pro_cats_id as $cat_id) {
-    
-                                if (in_array($cat_id, $categories)) {
-                                    $access = true;
-    
-                                    return response()->json([
-                                        'access' => $access,
-                                        'discuntCode' => $code
-                                    ]);
-                                } else {
-                                    $access = false;
-                                }
-                            }
-                        }
-                    }
-
+            $user->load([
+                'carts' => function ($query) {
+                    $query->whereNull('order_id');
                 }
+            ]);
 
-                foreach ($user->carts as $cart) {
+            // بررسی دسته بندی محصولات سبد خرید
+            foreach ($user->carts as $cart) {
 
-                    if (in_array($cart->product_id, $products)) {
-                        $access = true;
+                $product = product::find($cart->product_id);
 
-                        return response()->json([
-                            'access' => $access,
-                            'discuntCode' => $code
-                        ]);
-                    } else {
-                        $access = false;
-                    }
-                }
+                if ($product) {
 
-            } else {
+                    if (count($product->categories) > 0) {
 
-                $NoAuthProducts = json_decode($request->productsString, true);
+                        $pro_cats_id = $product->categories->pluck('id')->toArray();
 
-                foreach ($NoAuthProducts as $product) {
-
-                    if (!empty($product['categories'])) {
-
-                        foreach ($product['categories'] as $cat_id) {
+                        foreach ($pro_cats_id as $cat_id) {
 
                             if (in_array($cat_id, $categories)) {
                                 $access = true;
@@ -570,31 +577,64 @@ class DiscuntCodeController extends Controller
                                     'access' => $access,
                                     'discuntCode' => $code
                                 ]);
-                            } else {
-                                $access = false;
                             }
                         }
                     }
+                }
+            }
 
-                    if (in_array($product['id'], $products)) {
-                        $access = true;
+            // بررسی محصولات سبد خرید
+            foreach ($user->carts as $cart) {
 
-                        return response()->json([
-                            'access' => $access,
-                            'discuntCode' => $code
-                        ]);
-                    } else {
-                        $access = false;
+                if (in_array($cart->product_id, $products)) {
+                    $access = true;
+
+                    return response()->json([
+                        'access' => $access,
+                        'discuntCode' => $code
+                    ]);
+                }
+            }
+
+        } else {
+
+            // بررسی محصولات کاربران مهمان
+            $NoAuthProducts = json_decode($request->productsString, true) ?? [];
+
+            foreach ($NoAuthProducts as $product) {
+
+                if (!empty($product['categories'])) {
+
+                    foreach ($product['categories'] as $cat_id) {
+
+                        if (in_array($cat_id, $categories)) {
+                            $access = true;
+
+                            return response()->json([
+                                'access' => $access,
+                                'discuntCode' => $code
+                            ]);
+                        }
                     }
+                }
+
+                if (isset($product['id']) && in_array($product['id'], $products)) {
+                    $access = true;
+
+                    return response()->json([
+                        'access' => $access,
+                        'discuntCode' => $code
+                    ]);
                 }
             }
         }
-
-        return response()->json([
-            'access' => $access,
-            'discuntCode' => $code
-        ]);
     }
+
+    return response()->json([
+        'access' => $access,
+        'discuntCode' => $code
+    ]);
+}
     /** بررسی وجود مقدار ویژگی در محصول متغیر */
     private function hasProductFeatureValues(array $features): bool
     {

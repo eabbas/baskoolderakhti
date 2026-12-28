@@ -655,7 +655,15 @@
                         <span class="vafadar-error">{{ $message }}</span>
                     @enderror
                 </div>
-
+                <div>
+                    <label class="vafadar-label" for="user_usage_limit">محدودیت تعداد استفاده کاربر</label>
+                    <input type="number" name="user_usage_limit" id="user_usage_limit"
+                        class="vafadar-input" placeholder="مثلاً 100"
+                        value="{{ old('user_usage_limit', $discuntCode->user_usage_limit) }}" min="1">
+                    @error('user_usage_limit')
+                        <span class="vafadar-error">{{ $message }}</span>
+                    @enderror
+                </div>
                 {{-- کد تخفیف --}}
                 <div>
                     <label class="vafadar-label" for="code">کد تخفیف</label>

@@ -1013,6 +1013,10 @@
             };
 
             window.checkCode = (element) => {
+                let auth="{{Auth::check()}}"
+                if (!auth) {
+                    window.location.href = "{{ route('login') }}";
+                }
                 if (isCheckingDiscount || !discountCodeField || !discountButton) return;
 
                 if (discountApplied) {
