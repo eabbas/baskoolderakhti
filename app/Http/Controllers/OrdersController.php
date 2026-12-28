@@ -20,6 +20,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use App\Models\discount_code_user_usages;
+use App\Models\discunt_code;
 use Log;
 
 class OrdersController extends Controller
@@ -693,7 +695,6 @@ class OrdersController extends Controller
             'description' => ['nullable', 'string'],
             'descriptoin' => ['nullable', 'string'],
             'totalPrice' => ['nullable'],
-            'discuntCode' => ['nullable', 'integer'],
         ], [
             'name.required' => 'وارد کردن نام ضروری است.',
             'family.required' => 'وارد کردن نام خانوادگی ضروری است.',
@@ -796,9 +797,7 @@ class OrdersController extends Controller
         $email = $request->input('email');
         $nationalCode = $request->input('nationalCode');
 
-        $discuntCode_id = $request->filled('discuntCode')
-            ? (int) $request->input('discuntCode')
-            : null;
+        $discuntCode_id = $request->filled('discuntCode') ? (int) $request->input('discuntCode'): null;
         $totalPrice = $this->normalizeMoney($request->input('totalPrice'));
         $shipping_cost = $this->normalizeMoney($request->input('shipping_cost'));
 
@@ -916,10 +915,31 @@ class OrdersController extends Controller
                     'date' => $date,
                     'time' => $time,
                 ]);
-
                 $order->update([
                     'order_code' => '100' . $order->id,
                 ]);
+                $discuntCode=discunt_code::find($discuntCode_id);
+                if($discuntCode){
+                    if($discuntCode->usage_limit!==null){
+                        if($discuntCode->usage_limit>0){
+                            $discuntCode->usage_limit--;
+                            $discuntCode->save();
+                        }
+                    }
+                    if($discuntCode->user_usage_limit!=0 && $discuntCode->user_usage_limit>0){
+                        $usages=discount_code_user_usages::where('phoneNumber',Auth::user()->phoneNumber)->where('discunt_code_id',$discuntCode_id)->first();
+                        if($usages){
+                            $usages->user_usage_count++;
+                            $usages->save();
+                        }else{
+                            discount_code_user_usages::create([
+                                'discunt_code_id'=>$discuntCode_id,
+                                'phoneNumber'=>Auth::user()->phoneNumber,
+                                'user_usage_count'=>1,
+                            ]);
+                        }
+                    }
+                }
 
                 // $ch = curl_init('https://api.iranpayamak.com/ws/v1/sms/pattern');
                 // curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
